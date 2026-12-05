@@ -3,40 +3,40 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#172B49">
 <title>Secret Benefactor</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#172B49;--blue2:#233D60;--milk:#F7F4EC;--gold:#C5A66D;--gold2:#E5D2A9;--ink:#26364B;--muted:#78818C;--line:rgba(197,166,109,.3)}
+:root{--blue:#172B49;--blue2:#233D60;--milk:#F7F4EC;--gold:#C5A66D;--goldlight:#E5D2A9;--ink:#26364B;--muted:#78818C;--line:#dfd3bc}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--milk);color:var(--ink);font-family:Manrope,sans-serif}
-button{font:inherit;cursor:pointer}
-input,textarea,select{font:inherit}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.top{background:radial-gradient(ellipse at 75% 15%,rgba(197,166,109,.18),transparent 35%),var(--blue);color:var(--milk)}
+.top{background:radial-gradient(ellipse at 75% 15%,#c5a66d25,transparent 35%),var(--blue);color:var(--milk)}
 nav{max-width:1180px;margin:auto;padding:22px 30px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20}
-.brand{display:flex;align-items:center;gap:12px;color:var(--milk);text-decoration:none}
-.mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:22px}
+.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--goldlight);font-size:22px}
 .brand-name{font:500 22px "Cormorant Garamond",serif;letter-spacing:2px}
 .brand-sub{display:block;color:var(--gold);font-size:8px;letter-spacing:3px;margin-top:4px}
 .lang{display:flex;gap:5px;border:1px solid var(--gold);border-radius:30px;padding:4px}
 .lang button{border:0;background:transparent;color:#ffffff99;padding:7px 10px;border-radius:20px;font-size:11px}
 .lang button.active{background:var(--gold);color:var(--blue)}
 .hero{max-width:1180px;margin:auto;padding:85px 30px 105px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:35px}
-.kicker{color:var(--gold2);font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:22px}
+.kicker{color:var(--goldlight);font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:22px}
 h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:500}
 h1{font-size:clamp(55px,7vw,85px);line-height:.98}
-h1 span,.gold{color:var(--gold2);font-style:italic}
+h1 span,.gold{color:var(--goldlight);font-style:italic}
 .hero p{color:#ffffffb8;font-size:14px;line-height:1.9;max-width:480px;margin-top:25px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{padding:15px 22px;border:1px solid var(--gold);border-radius:3px;font-size:12px;transition:.25s}
+.btn{padding:14px 22px;border:1px solid var(--gold);border-radius:3px;font-size:12px;transition:.2s}
 .primary{background:var(--gold);color:var(--blue);font-weight:700}
 .secondary{background:transparent;color:var(--milk)}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn:hover{transform:translateY(-2px)}
 .art{display:grid;place-items:center;min-height:300px}
 .circle{width:270px;aspect-ratio:1;border:1px solid #c5a66d80;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 70px #c5a66d18,inset 0 0 50px #c5a66d10}
-.circle span{font-size:100px;color:var(--gold2);animation:pulse 3s infinite}
+.circle span{font-size:100px;color:var(--goldlight);animation:pulse 3s infinite}
 @keyframes pulse{50%{transform:scale(1.12)}}
 .section{max-width:1180px;margin:auto;padding:80px 30px}
 .center{text-align:center;max-width:680px;margin:0 auto 42px}
@@ -60,68 +60,69 @@ h2{font-size:clamp(38px,5vw,54px);color:var(--blue);line-height:1.05}
 .promise{background:var(--blue);color:var(--milk);padding:75px 25px;text-align:center}
 .promise h2{color:var(--milk)}
 .promise p{max-width:620px;margin:20px auto 0;color:#ffffffb8;font-size:13px;line-height:1.9}
-.notice{max-width:850px;margin:35px auto;padding:22px;text-align:center;background:#f0ece3;color:#69727d;font-size:11px;line-height:1.8}
+.notice{max-width:850px;margin:30px auto;padding:20px;text-align:center;background:#f0ece3;color:#75694f;font-size:11px;line-height:1.8}
 footer{background:#101f35;color:#ffffff99;text-align:center;padding:32px 20px;font-size:11px}
-footer strong{display:block;color:var(--gold2);font:22px "Cormorant Garamond",serif;letter-spacing:2px;margin-bottom:10px}
+footer strong{display:block;color:var(--goldlight);font:22px "Cormorant Garamond",serif;letter-spacing:2px;margin-bottom:10px}
 
-/* Кабинет благотворителя */
-#dashboard,#recipient{display:none;min-height:80vh;background:var(--milk)}
+/* Общие экраны кабинетов */
+.screen{display:none;min-height:80vh;background:var(--milk)}
 .dash-head{background:var(--blue);color:var(--milk);padding:25px max(25px,calc((100% - 1120px)/2))}
 .dash-top{display:flex;justify-content:space-between;align-items:center;gap:15px}
-.back{border:1px solid #c5a66d88;background:transparent;color:var(--gold2);padding:10px 15px;font-size:11px}
+.back{border:1px solid #c5a66d88;background:transparent;color:var(--goldlight);padding:10px 15px;font-size:11px}
 .dash-welcome{max-width:1120px;margin:35px auto 5px}
 .dash-welcome .kicker{margin-bottom:10px}
 .dash-welcome h1{font-size:clamp(38px,5vw,58px)}
-.dash-welcome p{font-size:12px;color:#ffffffaa;margin-top:12px}
-.dash-content{max-width:1120px;margin:auto;padding:35px 25px 75px}
+.dash-welcome p{font-size:12px;color:#ffffffaa;margin-top:12px;line-height:1.8}
+.content{max-width:1120px;margin:auto;padding:35px 25px 75px}
 .demo-label{display:inline-block;background:#eee5d3;color:#846a3d;padding:8px 12px;font-size:10px;letter-spacing:1px;margin-bottom:25px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:45px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:40px}
 .stat{background:white;border:1px solid var(--line);padding:20px}
 .stat span{font-size:10px;color:var(--muted)}
 .stat strong{display:block;font:30px "Cormorant Garamond",serif;color:var(--blue);margin-top:8px}
-.dash-title{font:38px "Cormorant Garamond",serif;color:var(--blue);margin-bottom:8px}
-.dash-intro{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:25px}
+.section-title{font:38px "Cormorant Garamond",serif;color:var(--blue);margin-bottom:8px}
+.intro{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:25px}
 .story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .story{background:#fff;border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;min-height:300px}
 .story-tag{color:#927747;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
 .story h3{font-size:26px;line-height:1.1;color:var(--blue);margin-bottom:12px}
 .story p{font-size:11px;line-height:1.8;color:var(--muted);flex:1}
-.amounts{display:flex;justify-content:space-between;gap:8px;margin:20px 0 9px;font-size:10px;color:var(--ink)}
+.amounts{display:flex;justify-content:space-between;gap:8px;margin:18px 0 9px;font-size:10px;color:var(--ink)}
 .progress{height:5px;background:#eee9df;border-radius:5px;overflow:hidden}
 .progress span{display:block;height:100%;background:var(--gold)}
-.story button{margin-top:18px;width:100%;padding:12px;background:var(--blue);color:var(--gold2);border:1px solid var(--gold);font-size:11px}
-.history{margin-top:45px;background:#eee9df;padding:25px}
-.history h3{font-size:27px;color:var(--blue);margin-bottom:8px}
-.history p{font-size:11px;color:var(--muted);line-height:1.8}
-
-/* Кабинет заявителя */
-.recipient-head{background:#eee8db;color:var(--blue);padding:25px max(25px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line)}
-.recipient-head .brand{color:var(--blue)}
-.recipient-head .brand-sub{color:#927747}
-.recipient-head .mark{color:#927747}
-.recipient-head .back{color:#80663c;border-color:var(--gold)}
-.recipient-head .dash-welcome .kicker{color:#927747}
-.recipient-head .dash-welcome p{color:#68717c}
-.recipient-head h1 span{color:#a88950}
-.recipient-content{max-width:1000px;margin:auto;padding:40px 25px 75px}
-.form-card{background:#fff;border:1px solid var(--line);padding:30px;box-shadow:0 12px 35px #172b4909}
+.story button{margin-top:18px;width:100%;padding:12px;background:var(--blue);color:var(--goldlight);border:1px solid var(--gold);font-size:11px}
+.panel{margin-top:35px;background:#eee9df;padding:25px}
+.panel h3{font-size:27px;color:var(--blue);margin-bottom:8px}
+.panel p{font-size:11px;color:var(--muted);line-height:1.8}
+.profile-layout{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+.profile-card{background:white;border:1px solid var(--line);padding:28px;text-align:center}
+.avatar{width:86px;height:86px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;background:#eee8db;color:#927747;font:38px "Cormorant Garamond",serif;margin:0 auto 16px}
+.profile-card h3{font-size:29px;color:var(--blue)}
+.profile-card p{font-size:11px;color:var(--muted);line-height:1.8;margin:9px 0 18px}
+.profile-card button,.outline-btn{padding:11px 15px;border:1px solid var(--gold);background:transparent;color:#846a3d;font-size:11px}
+.profile-detail{background:#fff;border:1px solid var(--line);padding:25px;margin-bottom:18px}
+.profile-detail h3{font-size:27px;color:var(--blue);margin-bottom:12px}
+.profile-detail p{font-size:12px;color:var(--muted);line-height:1.9}
+.profile-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #eee8db;padding:13px 0;font-size:11px}
+.profile-row:last-child{border:0}
+.thanks{background:var(--blue);color:var(--milk);padding:22px;margin-top:15px}
+.thanks h3{color:var(--goldlight);font-size:25px}
+.thanks p{font-size:11px;color:#ffffffbb;line-height:1.8;margin-top:8px}
+.form-card{background:white;border:1px solid var(--line);padding:30px;box-shadow:0 12px 35px #172b4909}
 .form-card h2{font-size:36px;margin-bottom:8px}
 .form-card>p{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:25px}
 .field{margin-bottom:20px}
 .field label{display:block;font-size:11px;color:var(--blue);font-weight:700;margin-bottom:9px}
 .field input,.field textarea,.field select{width:100%;border:1px solid #ded8cb;background:#fcfbf8;padding:14px;color:var(--ink);font-size:12px;border-radius:2px}
 .field textarea{min-height:120px;resize:vertical;line-height:1.7}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);outline:none}
 .field small{display:block;color:var(--muted);font-size:10px;line-height:1.6;margin-top:7px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.form-submit{width:100%;border:1px solid var(--gold);background:var(--blue);color:var(--gold2);padding:16px;font-size:12px;margin-top:5px}
+.form-submit{width:100%;border:1px solid var(--gold);background:var(--blue);color:var(--goldlight);padding:16px;font-size:12px;margin-top:5px}
 .preview{display:none;margin-top:30px;padding:25px;background:#eee8db;border:1px solid var(--line)}
 .preview h3{font-size:30px;color:var(--blue);margin-bottom:10px}
 .preview p{font-size:12px;color:#657080;line-height:1.8;white-space:pre-wrap}
 .preview-amount{font:26px "Cormorant Garamond",serif;color:#927747;margin-top:15px}
-.recipient-note{margin-top:25px;padding:20px;background:#f0ece3;color:#75694f;font-size:11px;line-height:1.8}
 #modal{display:none;position:fixed;inset:0;background:#101f35c9;z-index:10;align-items:center;justify-content:center;padding:20px}
-.modal-card{max-width:440px;width:100%;background:var(--milk);padding:30px;position:relative}
+.modal-card{max-width:440px;width:100%;background:var(--milk);padding:30px}
 .modal-card h2{font-size:34px}
 .modal-card p{font-size:12px;color:var(--muted);line-height:1.8;margin:15px 0}
 .close{float:right;border:0;background:none;font-size:25px;color:var(--blue)}
@@ -130,19 +131,13 @@ footer strong{display:block;color:var(--gold2);font:22px "Cormorant Garamond",se
 .hero{grid-template-columns:1fr;text-align:center;padding:65px 22px 75px}
 .hero p{margin-left:auto;margin-right:auto}
 .actions{justify-content:center}
-.art{min-height:230px}
-.circle{width:210px}
-.circle span{font-size:75px}
-.section{padding:65px 20px}
-.roles{grid-template-columns:1fr}
+.art{min-height:230px}.circle{width:210px}.circle span{font-size:75px}
+.section{padding:65px 20px}.roles{grid-template-columns:1fr}
 .steps{grid-template-columns:1fr;padding:60px 25px}
-.stats{grid-template-columns:1fr}
-.story-grid{grid-template-columns:1fr}
-.dash-head,.recipient-head{padding:20px}
-.dash-content,.recipient-content{padding:28px 20px 60px}
-.brand-name{font-size:18px}
-.form-grid{grid-template-columns:1fr;gap:0}
-.form-card{padding:22px}
+.stats{grid-template-columns:1fr}.story-grid{grid-template-columns:1fr}
+.dash-head{padding:20px}.content{padding:28px 20px 60px}
+.brand-name{font-size:18px}.form-grid{grid-template-columns:1fr;gap:0}
+.form-card{padding:22px}.profile-layout{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -155,19 +150,16 @@ footer strong{display:block;color:var(--gold2);font:22px "Cormorant Garamond",se
 <span class="mark">✦</span>
 <span><span class="brand-name">SECRET BENEFACTOR</span><span class="brand-sub">KINDNESS CONNECTS US</span></span>
 </a>
-<div class="lang">
-<button class="active" data-lang="ru">RU</button>
-<button data-lang="en">EN</button>
-</div>
+<div class="lang"><button class="active" data-lang="ru">RU</button><button data-lang="en">EN</button></div>
 </nav>
 <div class="hero">
 <div>
-<div class="kicker" data-i="eyebrow">Пространство добрых поступков</div>
-<h1 data-i="headline">Доброта<br><span>объединяет</span><br>сердца</h1>
-<p data-i="hero">Иногда один добрый поступок способен изменить чью-то жизнь. Мы создаём пространство, где помощь находит тех, кому она действительно нужна.</p>
+<div class="kicker" data-t="eyebrow">Пространство добрых поступков</div>
+<h1 data-t="headline">Доброта<br><span>объединяет</span><br>сердца</h1>
+<p data-t="hero">Иногда один добрый поступок способен изменить чью-то жизнь. Мы создаём пространство, где помощь находит тех, кому она действительно нужна.</p>
 <div class="actions">
-<a href="#roles" class="btn primary" data-i="join">Стать частью доброго дела</a>
-<a href="#how" class="btn secondary" data-i="learn">Узнать больше</a>
+<a href="#roles" class="btn primary" data-t="join">Стать частью доброго дела</a>
+<a href="#how" class="btn secondary" data-t="learn">Узнать больше</a>
 </div>
 </div>
 <div class="art"><div class="circle"><span>♡</span></div></div>
@@ -176,245 +168,236 @@ footer strong{display:block;color:var(--gold2);font:22px "Cormorant Garamond",se
 
 <section class="section" id="roles">
 <div class="center">
-<div class="kicker" data-i="choice">Ваш выбор</div>
-<h2 data-i="roleTitle">Каждый может изменить чью-то историю</h2>
-<p class="sub" data-i="roleSub">Неважно, хотите ли вы помочь или нуждаетесь в поддержке. Здесь есть место каждому.</p>
+<div class="kicker" data-t="choice">Ваш выбор</div>
+<h2 data-t="roleTitle">Каждый может изменить чью-то историю</h2>
+<p class="sub" data-t="roleSub">Неважно, хотите ли вы помочь или нуждаетесь в поддержке. Здесь есть место каждому.</p>
 </div>
 <div class="roles">
 <div class="role dark">
-<div class="symbol">✧</div>
-<h3 data-i="donorTitle">Я хочу помочь</h3>
-<p data-i="donorText">Найдите историю, которая откликнется вашему сердцу, и станьте частью доброго дела.</p>
-<button class="text-btn" onclick="openDashboard()" data-i="donorLink">Войти в кабинет благотворителя →</button>
+<div class="symbol">✧</div><h3 data-t="donorTitle">Я хочу помочь</h3>
+<p data-t="donorText">Найдите историю, которая откликнется вашему сердцу, и станьте частью доброго дела.</p>
+<button class="text-btn" onclick="openScreen('dashboard')" data-t="donorLink">Войти в кабинет благотворителя →</button>
 </div>
 <div class="role light">
-<div class="symbol">♡</div>
-<h3 data-i="recipientTitle">Мне нужна помощь</h3>
-<p data-i="recipientText">Расскажите свою историю. Ваше достоинство и право на уважение остаются неизменными.</p>
-<button class="text-btn" onclick="openRecipient()" data-i="recipientLink">Обратиться за помощью →</button>
+<div class="symbol">♡</div><h3 data-t="recipientTitle">Мне нужна помощь</h3>
+<p data-t="recipientText">Расскажите свою историю. Ваше достоинство и право на уважение остаются неизменными.</p>
+<button class="text-btn" onclick="openScreen('recipient')" data-t="recipientLink">Обратиться за помощью →</button>
 </div>
 </div>
 </section>
 
 <section class="how" id="how">
 <div class="steps">
-<div class="step"><div class="step-number">01</div><h3 data-i="step1">Знакомство</h3><p data-i="step1p">Выберите свою роль и познакомьтесь с возможностями платформы.</p></div>
-<div class="step"><div class="step-number">02</div><h3 data-i="step2">История</h3><p data-i="step2p">Заявитель рассказывает о своей ситуации, благотворитель выбирает историю.</p></div>
-<div class="step"><div class="step-number">03</div><h3 data-i="step3">Поддержка</h3><p data-i="step3p">Помощь становится добрым поступком, а благодарность сохраняется.</p></div>
+<div class="step"><div class="step-number">01</div><h3 data-t="step1">Знакомство</h3><p data-t="step1p">Выберите свою роль и познакомьтесь с возможностями платформы.</p></div>
+<div class="step"><div class="step-number">02</div><h3 data-t="step2">История</h3><p data-t="step2p">Заявитель рассказывает о своей ситуации, благотворитель выбирает историю.</p></div>
+<div class="step"><div class="step-number">03</div><h3 data-t="step3">Поддержка</h3><p data-t="step3p">Помощь становится добрым поступком, а благодарность сохраняется.</p></div>
 </div>
 </section>
 
 <section class="promise">
-<div class="kicker" data-i="principle">Наш принцип</div>
-<h2 data-i="promise">Помощь без унижения.<br><span class="gold">Доброта без границ.</span></h2>
-<p data-i="promiseText">Каждый человек заслуживает уважения. Наша цель — объединять людей, сохраняя достоинство тех, кто просит о помощи, и искренность тех, кто её оказывает.</p>
+<div class="kicker" data-t="principle">Наш принцип</div>
+<h2 data-t="promise">Помощь без унижения.<br><span class="gold">Доброта без границ.</span></h2>
+<p data-t="promiseText">Каждый человек заслуживает уважения. Наша цель — объединять людей, сохраняя достоинство тех, кто просит о помощи, и искренность тех, кто её оказывает.</p>
 </section>
-<div class="notice" data-i="notice">Демонстрационная версия. Регистрация, публикация заявок и платежи пока не подключены. Не отправляйте реальные персональные данные и банковские реквизиты.</div>
-<footer><strong>SECRET BENEFACTOR</strong><span data-i="footer">Пространство, где доброта объединяет людей.</span><br><br>© 2026 Secret Benefactor</footer>
+<div class="notice" data-t="notice">Демонстрационная версия. Регистрация, публикация заявок и платежи пока не подключены. Не отправляйте реальные персональные данные и банковские реквизиты.</div>
+<footer><strong>SECRET BENEFACTOR</strong><span data-t="footer">Пространство, где доброта объединяет людей.</span><br><br>© 2026 Secret Benefactor</footer>
 </div>
 
 <!-- Кабинет благотворителя -->
-<section id="dashboard">
+<section class="screen" id="dashboard">
 <div class="dash-head">
 <div class="dash-top">
 <div class="brand"><span class="mark">✦</span><span><span class="brand-name">SECRET BENEFACTOR</span><span class="brand-sub">BENEFACTOR SPACE</span></span></div>
-<button class="back" onclick="goHome()" data-i="back">← На главную</button>
+<button class="back" onclick="goHome()" data-t="back">← На главную</button>
 </div>
 <div class="dash-welcome">
-<div class="kicker" data-i="personal">Личное пространство</div>
-<h1 data-i="welcome">Добро пожаловать,<br><span class="gold">Благотворитель</span></h1>
-<p data-i="welcomeText">Каждый добрый поступок начинается с желания помочь.</p>
+<div class="kicker" data-t="personal">Личное пространство</div>
+<h1 data-t="welcome">Добро пожаловать,<br><span class="gold">Благотворитель</span></h1>
+<p data-t="welcomeText">Каждый добрый поступок начинается с желания помочь.</p>
 </div>
 </div>
-<div class="dash-content">
-<div class="demo-label" data-i="demo">ДЕМОНСТРАЦИОННЫЕ ИСТОРИИ — НЕ РЕАЛЬНЫЕ СБОРЫ</div>
+<div class="content">
+<div class="demo-label" data-t="demo">ДЕМОНСТРАЦИОННЫЕ ИСТОРИИ — НЕ РЕАЛЬНЫЕ СБОРЫ</div>
 <div class="stats">
-<div class="stat"><span data-i="stat1">Историй в ленте</span><strong>03</strong></div>
-<div class="stat"><span data-i="stat2">Моя помощь</span><strong>—</strong></div>
-<div class="stat"><span data-i="stat3">Мои благодарности</span><strong>—</strong></div>
+<div class="stat"><span data-t="stat1">Историй в ленте</span><strong>03</strong></div>
+<div class="stat"><span data-t="stat2">Моя помощь</span><strong>—</strong></div>
+<div class="stat"><span data-t="stat3">Мои благодарности</span><strong>—</strong></div>
 </div>
-<div class="dash-title" data-i="feed">Истории, которым нужна поддержка</div>
-<p class="dash-intro" data-i="feedText">Познакомьтесь с примерами историй. В настоящей версии здесь будут размещаться проверенные обращения людей.</p>
+<h2 class="section-title" data-t="feed">Истории, которым нужна поддержка</h2>
+<p class="intro" data-t="feedText">Познакомьтесь с примерами историй. В настоящей версии здесь будут размещаться проверенные обращения людей.</p>
 <div class="story-grid">
 <article class="story">
-<div class="story-tag" data-i="category1">Здоровье</div>
-<h3 data-i="story1">Путь к восстановлению</h3>
-<p data-i="story1p">Демонстрационная история человека, которому нужна поддержка на пути к восстановлению здоровья.</p>
-<div class="amounts"><span data-i="need">Необходимо</span><strong>180 000 ₽</strong></div>
-<div class="progress"><span style="width:35%"></span></div>
-<div class="amounts"><span data-i="collected">Собрано</span><strong>63 000 ₽</strong></div>
-<button onclick="showStory(1)" data-i="details">Подробнее</button>
+<div class="story-tag" data-t="category1">Здоровье</div><h3 data-t="story1">Путь к восстановлению</h3>
+<p data-t="story1p">Демонстрационная история человека, которому нужна поддержка на пути к восстановлению здоровья.</p>
+<div class="amounts"><span data-t="need">Необходимо</span><strong>180 000 ₽</strong></div><div class="progress"><span style="width:35%"></span></div>
+<div class="amounts"><span data-t="collected">Собрано</span><strong>63 000 ₽</strong></div><button onclick="showStory(1)" data-t="details">Подробнее</button>
 </article>
 <article class="story">
-<div class="story-tag" data-i="category2">Поддержка семьи</div>
-<h3 data-i="story2">Новая возможность</h3>
-<p data-i="story2p">Пример обращения семьи, которой необходима временная поддержка в непростой жизненной ситуации.</p>
-<div class="amounts"><span data-i="need">Необходимо</span><strong>75 000 ₽</strong></div>
-<div class="progress"><span style="width:60%"></span></div>
-<div class="amounts"><span data-i="collected">Собрано</span><strong>45 000 ₽</strong></div>
-<button onclick="showStory(2)" data-i="details">Подробнее</button>
+<div class="story-tag" data-t="category2">Поддержка семьи</div><h3 data-t="story2">Новая возможность</h3>
+<p data-t="story2p">Пример обращения семьи, которой необходима временная поддержка в непростой жизненной ситуации.</p>
+<div class="amounts"><span data-t="need">Необходимо</span><strong>75 000 ₽</strong></div><div class="progress"><span style="width:60%"></span></div>
+<div class="amounts"><span data-t="collected">Собрано</span><strong>45 000 ₽</strong></div><button onclick="showStory(2)" data-t="details">Подробнее</button>
 </article>
 <article class="story">
-<div class="story-tag" data-i="category3">Базовые потребности</div>
-<h3 data-i="story3">Немного тепла</h3>
-<p data-i="story3p">Пример истории о необходимости приобрести самое важное для повседневной жизни.</p>
-<div class="amounts"><span data-i="need">Необходимо</span><strong>32 000 ₽</strong></div>
-<div class="progress"><span style="width:20%"></span></div>
-<div class="amounts"><span data-i="collected">Собрано</span><strong>6 400 ₽</strong></div>
-<button onclick="showStory(3)" data-i="details">Подробнее</button>
+<div class="story-tag" data-t="category3">Базовые потребности</div><h3 data-t="story3">Немного тепла</h3>
+<p data-t="story3p">Пример истории о необходимости приобрести самое важное для повседневной жизни.</p>
+<div class="amounts"><span data-t="need">Необходимо</span><strong>32 000 ₽</strong></div><div class="progress"><span style="width:20%"></span></div>
+<div class="amounts"><span data-t="collected">Собрано</span><strong>6 400 ₽</strong></div><button onclick="showStory(3)" data-t="details">Подробнее</button>
 </article>
 </div>
-<div class="history">
-<h3 data-i="history">Моя история добрых дел</h3>
-<p data-i="historyText">Здесь в будущем будут сохраняться ваши добрые поступки, оказанная помощь и благодарности от получателей. Пока это демонстрационный кабинет.</p>
+
+<div class="panel">
+<h3 data-t="profileTeaser">Ваш личный профиль</h3>
+<p data-t="profileTeaserText">В профиле будут собраны ваши добрые дела, благодарности и история участия в проекте.</p><br>
+<button class="outline-btn" onclick="openScreen('donorProfile')" data-t="openProfile">Открыть мой профиль →</button>
 </div>
-<div class="notice" data-i="dashNotice">Это прототип интерфейса. Все истории и суммы приведены только в качестве примера. Оплата и реальные обращения не работают.</div>
+<div class="panel">
+<h3 data-t="history">Моя история добрых дел</h3>
+<p data-t="historyText">Здесь в будущем будут сохраняться ваши добрые поступки, оказанная помощь и благодарности от получателей. Пока это демонстрационный кабинет.</p>
+</div>
+<div class="notice" data-t="dashNotice">Это прототип интерфейса. Все истории и суммы приведены только в качестве примера. Оплата и реальные обращения не работают.</div>
 </div>
 </section>
 
 <!-- Кабинет заявителя -->
-<section id="recipient">
-<div class="recipient-head">
+<section class="screen" id="recipient">
+<div class="dash-head" style="background:#eee8db;color:var(--blue)">
 <div class="dash-top">
-<div class="brand"><span class="mark">✦</span><span><span class="brand-name">SECRET BENEFACTOR</span><span class="brand-sub">RECIPIENT SPACE</span></span></div>
-<button class="back" onclick="goHome()" data-i="back">← На главную</button>
+<div class="brand" style="color:var(--blue)"><span class="mark" style="color:#927747">✦</span><span><span class="brand-name">SECRET BENEFACTOR</span><span class="brand-sub">RECIPIENT SPACE</span></span></div>
+<button class="back" style="color:#80663c" onclick="goHome()" data-t="back">← На главную</button>
 </div>
 <div class="dash-welcome">
-<div class="kicker" data-i="recipientPersonal">Личное пространство заявителя</div>
-<h1 data-i="recipientWelcome">Ваша история<br><span>имеет значение</span></h1>
-<p data-i="recipientWelcomeText">Здесь начинается путь к поддержке — с уважением, доверием и достоинством.</p>
+<div class="kicker" style="color:#927747" data-t="recipientPersonal">Личное пространство заявителя</div>
+<h1 style="color:var(--blue)" data-t="recipientWelcome">Ваша история<br><span style="color:#a88950">имеет значение</span></h1>
+<p style="color:#68717c" data-t="recipientWelcomeText">Здесь начинается путь к поддержке — с уважением, доверием и достоинством.</p>
 </div>
 </div>
-
-<div class="recipient-content">
-<div class="demo-label" data-i="recipientDemo">ДЕМОНСТРАЦИОННЫЙ РЕЖИМ — ДАННЫЕ НЕ ОТПРАВЛЯЮТСЯ</div>
+<div class="content">
+<div class="demo-label" data-t="recipientDemo">ДЕМОНСТРАЦИОННЫЙ РЕЖИМ — ДАННЫЕ НЕ ОТПРАВЛЯЮТСЯ</div>
 <div class="form-card">
-<h2 data-i="createTitle">Расскажите свою историю</h2>
-<p data-i="createIntro">Опишите, какая поддержка вам необходима. В будущем здесь можно будет создать обращение для благотворителей.</p>
-
+<h2 data-t="createTitle">Расскажите свою историю</h2>
+<p data-t="createIntro">Опишите, какая поддержка вам необходима. В будущем здесь можно будет создать обращение для благотворителей.</p>
 <form id="requestForm">
-<div class="field">
-<label for="category" data-i="categoryLabel">Категория помощи</label>
+<div class="field"><label for="category" data-t="categoryLabel">Категория помощи</label>
 <select id="category" required>
-<option value="" data-i="chooseCategory">Выберите категорию</option>
-<option data-i="health">Здоровье и лечение</option>
-<option data-i="family">Поддержка семьи</option>
-<option data-i="housing">Жильё и бытовые нужды</option>
-<option data-i="education">Образование</option>
-<option data-i="debt">Сложная финансовая ситуация</option>
-<option data-i="other">Другое</option>
-</select>
-</div>
-
-<div class="field">
-<label for="title" data-i="titleLabel">Название вашей истории</label>
-<input id="title" type="text" maxlength="80" required data-placeholder="titlePlaceholder" placeholder="Например: Шанс начать новую главу">
-</div>
-
-<div class="field">
-<label for="description" data-i="descriptionLabel">Расскажите о ситуации</label>
-<textarea id="description" maxlength="1200" required data-placeholder="descriptionPlaceholder" placeholder="Опишите, почему вам нужна поддержка и на что она будет направлена..."></textarea>
-<small data-i="descriptionHint">Пишите только ту информацию, которой готовы поделиться. Не указывайте паспортные данные, адрес, телефон или банковские реквизиты.</small>
-</div>
-
+<option value="" data-t="chooseCategory">Выберите категорию</option>
+<option value="health" data-t="health">Здоровье и лечение</option>
+<option value="family" data-t="family">Поддержка семьи</option>
+<option value="housing" data-t="housing">Жильё и бытовые нужды</option>
+<option value="education" data-t="education">Образование</option>
+<option value="debt" data-t="debt">Сложная финансовая ситуация</option>
+<option value="other" data-t="other">Другое</option>
+</select></div>
+<div class="field"><label for="title" data-t="titleLabel">Название вашей истории</label><input id="title" maxlength="80" required data-placeholder="titlePlaceholder" placeholder="Например: Шанс начать новую главу"></div>
+<div class="field"><label for="description" data-t="descriptionLabel">Расскажите о ситуации</label><textarea id="description" maxlength="1200" required data-placeholder="descriptionPlaceholder" placeholder="Опишите, почему вам нужна поддержка..."></textarea><small data-t="descriptionHint">Не указывайте паспортные данные, адрес, телефон или банковские реквизиты.</small></div>
 <div class="form-grid">
-<div class="field">
-<label for="amount" data-i="amountLabel">Какая сумма необходима?</label>
-<input id="amount" type="number" min="1" max="100000000" required data-placeholder="amountPlaceholder" placeholder="Например: 50000">
+<div class="field"><label for="amount" data-t="amountLabel">Какая сумма необходима?</label><input id="amount" type="number" min="1" max="100000000" required placeholder="Например: 50000"></div>
+<div class="field"><label for="currency" data-t="currencyLabel">Валюта</label><select id="currency"><option value="₽">Российский рубль (₽)</option><option value="$">US Dollar ($)</option></select></div>
 </div>
-<div class="field">
-<label for="currency" data-i="currencyLabel">Валюта</label>
-<select id="currency">
-<option value="₽">Российский рубль (₽)</option>
-<option value="$">US Dollar ($)</option>
-</select>
-</div>
-</div>
-
-<button class="form-submit" type="submit" data-i="previewButton">Посмотреть, как будет выглядеть история →</button>
+<button class="form-submit" type="submit" data-t="previewButton">Посмотреть, как будет выглядеть история →</button>
 </form>
-
 <div class="preview" id="preview">
-<div class="story-tag" id="previewCategory"></div>
-<h3 id="previewTitle"></h3>
-<p id="previewDescription"></p>
-<div class="preview-amount" id="previewAmount"></div>
-<div class="recipient-note" data-i="previewNote">Так может выглядеть ваша история на платформе. Сейчас это только предварительный просмотр: обращение не опубликовано и никому не отправлено.</div>
+<div class="story-tag" id="previewCategory"></div><h3 id="previewTitle"></h3><p id="previewDescription"></p><div class="preview-amount" id="previewAmount"></div>
+<p class="intro" style="margin-top:15px" data-t="previewNote">Это только предварительный просмотр. История не опубликована и никому не отправлена.</p>
 </div>
 </div>
+<div class="panel"><h3 data-t="recipientProfileTeaser">Ваш личный профиль</h3><p data-t="recipientProfileText">Здесь в будущем будут отображаться ваша история, статус обращения и благодарности.</p><br><button class="outline-btn" onclick="openScreen('recipientProfile')" data-t="openProfile">Открыть мой профиль →</button></div>
+<div class="notice" data-t="privacyNote">Не вводите реальные персональные данные или реквизиты. Сейчас форма работает только как демонстрация.</div>
+</div>
+</section>
 
-<div class="recipient-note" data-i="privacyNote">В настоящей версии перед публикацией появятся защищённая проверка обращения и безопасный способ передачи подтверждающих документов. Не вводите здесь реальные персональные данные или реквизиты.</div>
-<div class="history">
-<h3 data-i="futureTitle">Ваша история останется с вами</h3>
-<p data-i="futureText">В будущем в личном кабинете можно будет видеть статус обращения, полученную поддержку и благодарности. Даже после оказания помощи история не исчезнет.</p>
+<!-- Профиль благотворителя -->
+<section class="screen" id="donorProfile">
+<div class="dash-head">
+<div class="dash-top">
+<div class="brand"><span class="mark">✦</span><span><span class="brand-name">SECRET BENEFACTOR</span><span class="brand-sub">PERSONAL PROFILE</span></span></div>
+<button class="back" onclick="openScreen('dashboard')" data-t="backToCabinet">← В кабинет</button>
+</div>
+<div class="dash-welcome"><div class="kicker" data-t="profileLabel">Личный профиль</div><h1 data-t="donorProfileTitle">Профиль<br><span class="gold">благотворителя</span></h1><p data-t="profileSubtitle">Добрые дела оставляют след в сердцах.</p></div>
+</div>
+<div class="content">
+<div class="demo-label" data-t="demoProfile">ПРИМЕР ПРОФИЛЯ — НЕ РЕАЛЬНЫЙ ПОЛЬЗОВАТЕЛЬ</div>
+<div class="profile-layout">
+<div class="profile-card">
+<div class="avatar">✧</div><h3 data-t="donorAlias">Тайный благотворитель</h3>
+<p data-t="donorAliasText">Ваше имя может оставаться скрытым. Вы сами решаете, как представляться на платформе.</p>
+<button onclick="alert(translations[language].futureFeature)" data-t="editProfile">Настроить профиль</button>
+</div>
+<div>
+<div class="profile-detail"><h3 data-t="goodDeeds">Мои добрые дела</h3>
+<div class="profile-row"><span data-t="helpedStories">Историй, которым помог</span><strong>—</strong></div>
+<div class="profile-row"><span data-t="supportTotal">Всего оказано помощи</span><strong>—</strong></div>
+<div class="profile-row"><span data-t="thanksReceived">Получено благодарностей</span><strong>—</strong></div>
+</div>
+<div class="profile-detail"><h3 data-t="activity">История активности</h3><p data-t="noActivity">Здесь будут отображаться ваши добрые дела и история поддержки. Пока профиль демонстрационный.</p></div>
+<div class="thanks"><h3 data-t="wallTitle">Стена благодарности ♡</h3><p data-t="wallText">«Каждая поддержка — это не просто помощь. Это надежда, которая приходит вовремя».</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Профиль заявителя -->
+<section class="screen" id="recipientProfile">
+<div class="dash-head" style="background:#eee8db;color:var(--blue)">
+<div class="dash-top">
+<div class="brand" style="color:var(--blue)"><span class="mark" style="color:#927747">✦</span><span><span class="brand-name">SECRET BENEFACTOR</span><span class="brand-sub">PERSONAL PROFILE</span></span></div>
+<button class="back" style="color:#80663c" onclick="openScreen('recipient')" data-t="backToCabinet">← В кабинет</button>
+</div>
+<div class="dash-welcome"><div class="kicker" style="color:#927747" data-t="profileLabel">Личный профиль</div><h1 style="color:var(--blue)" data-t="recipientProfileTitle">Профиль<br><span style="color:#a88950">заявителя</span></h1><p style="color:#68717c" data-t="profileSubtitle">Ваша история заслуживает уважения и внимания.</p></div>
+</div>
+<div class="content">
+<div class="demo-label" data-t="demoProfile">ПРИМЕР ПРОФИЛЯ — НЕ РЕАЛЬНЫЙ ПОЛЬЗОВАТЕЛЬ</div>
+<div class="profile-layout">
+<div class="profile-card">
+<div class="avatar">♡</div><h3 data-t="recipientAlias">Моя история</h3>
+<p data-t="recipientAliasText">Вы сможете выбрать имя или псевдоним и самостоятельно управлять видимостью своего профиля.</p>
+<button onclick="alert(translations[language].futureFeature)" data-t="editProfile">Настроить профиль</button>
+</div>
+<div>
+<div class="profile-detail"><h3 data-t="requestStatus">Статус моего обращения</h3>
+<div class="profile-row"><span data-t="status">Статус</span><strong data-t="notCreated">Пока нет обращения</strong></div>
+<div class="profile-row"><span data-t="requestGoal">Необходимая сумма</span><strong>—</strong></div>
+<div class="profile-row"><span data-t="receivedSupport">Полученная поддержка</span><strong>—</strong></div>
+</div>
+<div class="profile-detail"><h3 data-t="myStory">Моя история</h3><p data-t="myStoryText">После публикации здесь будет отображаться ваша история и её обновления. Даже после получения помощи она останется в профиле.</p></div>
+<div class="thanks"><h3 data-t="gratitude">Благодарность ♡</h3><p data-t="gratitudeText">Здесь смогут храниться ваши слова благодарности людям, которые поддержали вас.</p></div>
+</div>
 </div>
 </div>
 </section>
 
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()">
 <div class="modal-card">
-<button class="close" onclick="closeModal()" aria-label="Закрыть">×</button>
-<div class="kicker" data-i="storyLabel">История</div>
-<h2 id="modalTitle"></h2>
-<p id="modalText"></p>
-<div class="modal-note" data-i="modalNote">Это демонстрационный пример. Реальные обращения и возможность помощи появятся после запуска платформы.</div>
-<br>
-<button class="btn primary" onclick="closeModal()" data-i="understand">Понятно</button>
+<button class="close" onclick="closeModal()" aria-label="Close">×</button>
+<div class="kicker" data-t="storyLabel">История</div><h2 id="modalTitle"></h2><p id="modalText"></p>
+<div class="modal-note" data-t="modalNote">Это демонстрационный пример. Реальные обращения и возможность помощи появятся после запуска платформы.</div><br>
+<button class="btn primary" onclick="closeModal()" data-t="understand">Понятно</button>
 </div>
 </div>
 
 <script>
 const translations={
 ru:{
-eyebrow:"Пространство добрых поступков",headline:"Доброта<br><span>объединяет</span><br>сердца",
-hero:"Иногда один добрый поступок способен изменить чью-то жизнь. Мы создаём пространство, где помощь находит тех, кому она действительно нужна.",
-join:"Стать частью доброго дела",learn:"Узнать больше",choice:"Ваш выбор",
-roleTitle:"Каждый может изменить чью-то историю",roleSub:"Неважно, хотите ли вы помочь или нуждаетесь в поддержке. Здесь есть место каждому.",
-donorTitle:"Я хочу помочь",donorText:"Найдите историю, которая откликнется вашему сердцу, и станьте частью доброго дела.",donorLink:"Войти в кабинет благотворителя →",
-recipientTitle:"Мне нужна помощь",recipientText:"Расскажите свою историю. Ваше достоинство и право на уважение остаются неизменными.",recipientLink:"Обратиться за помощью →",
-step1:"Знакомство",step1p:"Выберите свою роль и познакомьтесь с возможностями платформы.",step2:"История",step2p:"Заявитель рассказывает о своей ситуации, благотворитель выбирает историю.",step3:"Поддержка",step3p:"Помощь становится добрым поступком, а благодарность сохраняется.",
-principle:"Наш принцип",promise:"Помощь без унижения.<br><span class='gold'>Доброта без границ.</span>",promiseText:"Каждый человек заслуживает уважения. Наша цель — объединять людей, сохраняя достоинство тех, кто просит о помощи, и искренность тех, кто её оказывает.",
-notice:"Демонстрационная версия. Регистрация, публикация заявок и платежи пока не подключены. Не отправляйте реальные персональные данные и банковские реквизиты.",footer:"Пространство, где доброта объединяет людей.",
-back:"← На главную",personal:"Личное пространство",welcome:"Добро пожаловать,<br><span class='gold'>Благотворитель</span>",welcomeText:"Каждый добрый поступок начинается с желания помочь.",
-demo:"ДЕМОНСТРАЦИОННЫЕ ИСТОРИИ — НЕ РЕАЛЬНЫЕ СБОРЫ",stat1:"Историй в ленте",stat2:"Моя помощь",stat3:"Мои благодарности",feed:"Истории, которым нужна поддержка",feedText:"Познакомьтесь с примерами историй. В настоящей версии здесь будут размещаться проверенные обращения людей.",
-category1:"Здоровье",category2:"Поддержка семьи",category3:"Базовые потребности",story1:"Путь к восстановлению",story1p:"Демонстрационная история человека, которому нужна поддержка на пути к восстановлению здоровья.",story2:"Новая возможность",story2p:"Пример обращения семьи, которой необходима временная поддержка в непростой жизненной ситуации.",story3:"Немного тепла",story3p:"Пример истории о необходимости приобрести самое важное для повседневной жизни.",
-need:"Необходимо",collected:"Собрано",details:"Подробнее",history:"Моя история добрых дел",historyText:"Здесь в будущем будут сохраняться ваши добрые поступки, оказанная помощь и благодарности от получателей. Пока это демонстрационный кабинет.",
-dashNotice:"Это прототип интерфейса. Все истории и суммы приведены только в качестве примера. Оплата и реальные обращения не работают.",
-storyLabel:"История",modalNote:"Это демонстрационный пример. Реальные обращения и возможность помощи появятся после запуска платформы.",understand:"Понятно",
-storyDetails:["История о поддержке на пути к восстановлению здоровья. Все обстоятельства и цифры вымышлены.","Пример обращения семьи, которой требуется временная поддержка. Все обстоятельства и цифры вымышлены.","Пример обращения о базовых повседневных потребностях. Все обстоятельства и цифры вымышлены."],
-recipientPersonal:"Личное пространство заявителя",recipientWelcome:"Ваша история<br><span>имеет значение</span>",recipientWelcomeText:"Здесь начинается путь к поддержке — с уважением, доверием и достоинством.",
-recipientDemo:"ДЕМОНСТРАЦИОННЫЙ РЕЖИМ — ДАННЫЕ НЕ ОТПРАВЛЯЮТСЯ",createTitle:"Расскажите свою историю",createIntro:"Опишите, какая поддержка вам необходима. В будущем здесь можно будет создать обращение для благотворителей.",
-categoryLabel:"Категория помощи",chooseCategory:"Выберите категорию",health:"Здоровье и лечение",family:"Поддержка семьи",housing:"Жильё и бытовые нужды",education:"Образование",debt:"Сложная финансовая ситуация",other:"Другое",
-titleLabel:"Название вашей истории",titlePlaceholder:"Например: Шанс начать новую главу",descriptionLabel:"Расскажите о ситуации",descriptionPlaceholder:"Опишите, почему вам нужна поддержка и на что она будет направлена...",descriptionHint:"Пишите только ту информацию, которой готовы поделиться. Не указывайте паспортные данные, адрес, телефон или банковские реквизиты.",
-amountLabel:"Какая сумма необходима?",amountPlaceholder:"Например: 50000",currencyLabel:"Валюта",previewButton:"Посмотреть, как будет выглядеть история →",
-previewNote:"Так может выглядеть ваша история на платформе. Сейчас это только предварительный просмотр: обращение не опубликовано и никому не отправлено.",
-privacyNote:"В настоящей версии перед публикацией появятся защищённая проверка обращения и безопасный способ передачи подтверждающих документов. Не вводите здесь реальные персональные данные или реквизиты.",
-futureTitle:"Ваша история останется с вами",futureText:"В будущем в личном кабинете можно будет видеть статус обращения, полученную поддержку и благодарности. Даже после оказания помощи история не исчезнет."
+eyebrow:"Пространство добрых поступков",headline:"Доброта<br><span>объединяет</span><br>сердца",hero:"Иногда один добрый поступок способен изменить чью-то жизнь. Мы создаём пространство, где помощь находит тех, кому она действительно нужна.",join:"Стать частью доброго дела",learn:"Узнать больше",choice:"Ваш выбор",roleTitle:"Каждый может изменить чью-то историю",roleSub:"Неважно, хотите ли вы помочь или нуждаетесь в поддержке. Здесь есть место каждому.",
+donorTitle:"Я хочу помочь",donorText:"Найдите историю, которая откликнется вашему сердцу, и станьте частью доброго дела.",donorLink:"Войти в кабинет благотворителя →",recipientTitle:"Мне нужна помощь",recipientText:"Расскажите свою историю. Ваше достоинство и право на уважение остаются неизменными.",recipientLink:"Обратиться за помощью →",
+step1:"Знакомство",step1p:"Выберите свою роль и познакомьтесь с возможностями платформы.",step2:"История",step2p:"Заявитель рассказывает о своей ситуации, благотворитель выбирает историю.",step3:"Поддержка",step3p:"Помощь становится добрым поступком, а благодарность сохраняется.",principle:"Наш принцип",promise:"Помощь без унижения.<br><span class='gold'>Доброта без границ.</span>",promiseText:"Каждый человек заслуживает уважения. Наша цель — объединять людей, сохраняя достоинство тех, кто просит о помощи, и искренность тех, кто её оказывает.",notice:"Демонстрационная версия. Регистрация, публикация заявок и платежи пока не подключены. Не отправляйте реальные персональные данные и банковские реквизиты.",footer:"Пространство, где доброта объединяет людей.",
+back:"← На главную",backToCabinet:"← В кабинет",personal:"Личное пространство",welcome:"Добро пожаловать,<br><span class='gold'>Благотворитель</span>",welcomeText:"Каждый добрый поступок начинается с желания помочь.",demo:"ДЕМОНСТРАЦИОННЫЕ ИСТОРИИ — НЕ РЕАЛЬНЫЕ СБОРЫ",stat1:"Историй в ленте",stat2:"Моя помощь",stat3:"Мои благодарности",feed:"Истории, которым нужна поддержка",feedText:"Познакомьтесь с примерами историй. В настоящей версии здесь будут размещаться проверенные обращения людей.",
+category1:"Здоровье",category2:"Поддержка семьи",category3:"Базовые потребности",story1:"Путь к восстановлению",story1p:"Демонстрационная история человека, которому нужна поддержка на пути к восстановлению здоровья.",story2:"Новая возможность",story2p:"Пример обращения семьи, которой необходима временная поддержка в непростой жизненной ситуации.",story3:"Немного тепла",story3p:"Пример истории о необходимости приобрести самое важное для повседневной жизни.",need:"Необходимо",collected:"Собрано",details:"Подробнее",history:"Моя история добрых дел",historyText:"Здесь в будущем будут сохраняться ваши добрые поступки, оказанная помощь и благодарности от получателей. Пока это демонстрационный кабинет.",dashNotice:"Это прототип интерфейса. Все истории и суммы приведены только в качестве примера. Оплата и реальные обращения не работают.",
+profileTeaser:"Ваш личный профиль",profileTeaserText:"В профиле будут собраны ваши добрые дела, благодарности и история участия в проекте.",profileLabel:"Личный профиль",openProfile:"Открыть мой профиль →",profileSubtitle:"Добрые дела оставляют след в сердцах.",demoProfile:"ПРИМЕР ПРОФИЛЯ — НЕ РЕАЛЬНЫЙ ПОЛЬЗОВАТЕЛЬ",donorProfileTitle:"Профиль<br><span class='gold'>благотворителя</span>",donorAlias:"Тайный благотворитель",donorAliasText:"Ваше имя может оставаться скрытым. Вы сами решаете, как представляться на платформе.",editProfile:"Настроить профиль",goodDeeds:"Мои добрые дела",helpedStories:"Историй, которым помог",supportTotal:"Всего оказано помощи",thanksReceived:"Получено благодарностей",activity:"История активности",noActivity:"Здесь будут отображаться ваши добрые дела и история поддержки. Пока профиль демонстрационный.",wallTitle:"Стена благодарности ♡",wallText:"«Каждая поддержка — это не просто помощь. Это надежда, которая приходит вовремя».",
+recipientPersonal:"Личное пространство заявителя",recipientWelcome:"Ваша история<br><span>имеет значение</span>",recipientWelcomeText:"Здесь начинается путь к поддержке — с уважением, доверием и достоинством.",recipientDemo:"ДЕМОНСТРАЦИОННЫЙ РЕЖИМ — ДАННЫЕ НЕ ОТПРАВЛЯЮТСЯ",createTitle:"Расскажите свою историю",createIntro:"Опишите, какая поддержка вам необходима. В будущем здесь можно будет создать обращение для благотворителей.",categoryLabel:"Категория помощи",chooseCategory:"Выберите категорию",health:"Здоровье и лечение",family:"Поддержка семьи",housing:"Жильё и бытовые нужды",education:"Образование",debt:"Сложная финансовая ситуация",other:"Другое",titleLabel:"Название вашей истории",titlePlaceholder:"Например: Шанс начать новую главу",descriptionLabel:"Расскажите о ситуации",descriptionPlaceholder:"Опишите, почему вам нужна поддержка и на что она будет направлена...",descriptionHint:"Не указывайте паспортные данные, адрес, телефон или банковские реквизиты.",amountLabel:"Какая сумма необходима?",currencyLabel:"Валюта",previewButton:"Посмотреть, как будет выглядеть история →",previewNote:"Это только предварительный просмотр. История не опубликована и никому не отправлена.",privacyNote:"Не вводите реальные персональные данные или реквизиты. Сейчас форма работает только как демонстрация.",
+recipientProfileTeaser:"Ваш личный профиль",recipientProfileText:"Здесь в будущем будут отображаться ваша история, статус обращения и благодарности.",recipientProfileTitle:"Профиль<br><span>заявителя</span>",recipientAlias:"Моя история",recipientAliasText:"Вы сможете выбрать имя или псевдоним и самостоятельно управлять видимостью своего профиля.",requestStatus:"Статус моего обращения",status:"Статус",notCreated:"Пока нет обращения",requestGoal:"Необходимая сумма",receivedSupport:"Полученная поддержка",myStory:"Моя история",myStoryText:"После публикации здесь будет отображаться ваша история и её обновления. Даже после получения помощи она останется в профиле.",gratitude:"Благодарность ♡",gratitudeText:"Здесь смогут храниться ваши слова благодарности людям, которые поддержали вас.",
+storyLabel:"История",modalNote:"Это демонстрационный пример. Реальные обращения и возможность помощи появятся после запуска платформы.",understand:"Понятно",futureFeature:"Эта функция появится после подключения настоящих аккаунтов.",storyDetails:["История о поддержке на пути к восстановлению здоровья. Все обстоятельства и цифры вымышлены.","Пример обращения семьи, которой требуется временная поддержка. Все обстоятельства и цифры вымышлены.","Пример обращения о базовых повседневных потребностях. Все обстоятельства и цифры вымышлены."]
 },
 en:{
-eyebrow:"A space for meaningful kindness",headline:"Kindness<br><span>connects</span><br>hearts",
-hero:"Sometimes one act of kindness can change someone's life. We are creating a space where support can reach the people who truly need it.",
-join:"Be part of something good",learn:"Discover more",choice:"Your choice",roleTitle:"Everyone can change someone's story",roleSub:"Whether you want to help or need support, there is a place for everyone here.",
-donorTitle:"I want to help",donorText:"Find a story that speaks to your heart and become part of something good.",donorLink:"Enter benefactor space →",
-recipientTitle:"I need help",recipientText:"Share your story. Your dignity and right to respect always matter.",recipientLink:"Ask for support →",
-step1:"Connect",step1p:"Choose your role and discover what the platform offers.",step2:"A story",step2p:"A person shares their situation, while a benefactor chooses a story.",step3:"Support",step3p:"Kindness becomes an action, and gratitude is preserved.",
-principle:"Our principle",promise:"Help without humiliation.<br><span class='gold'>Kindness without borders.</span>",promiseText:"Every person deserves respect. Our purpose is to bring people together while preserving the dignity of those asking for help and the sincerity of those offering it.",
-notice:"Demonstration version. Registration, requests and payments are not yet available. Do not submit real personal or banking information.",footer:"A space where kindness brings people together.",
-back:"← Home",personal:"Personal space",welcome:"Welcome,<br><span class='gold'>Benefactor</span>",welcomeText:"Every kind act begins with the wish to help.",
-demo:"DEMO STORIES — NOT REAL FUNDRAISERS",stat1:"Stories in the feed",stat2:"My support",stat3:"My thank-yous",feed:"Stories that need support",feedText:"Explore sample stories. In the full version, verified requests will appear here.",
-category1:"Health",category2:"Family support",category3:"Basic needs",story1:"A path to recovery",story1p:"A sample story about someone seeking support on their journey to better health.",story2:"A new opportunity",story2p:"An example of a family seeking temporary support during a difficult time.",story3:"A little warmth",story3p:"A sample story about essential everyday needs.",
-need:"Goal",collected:"Raised",details:"Learn more",history:"My history of kindness",historyText:"Your good deeds, support and thank-you messages will be saved here in the future. This is currently a demonstration space.",
-dashNotice:"This is an interface prototype. All stories and amounts are examples only. Payments and real requests are not active.",
-storyLabel:"Story",modalNote:"This is a demonstration example. Real requests and support features will be available after launch.",understand:"Got it",
-storyDetails:["A sample story about support during a health recovery journey. All details and figures are fictional.","An example of a family seeking temporary support. All details and figures are fictional.","A sample request for essential everyday needs. All details and figures are fictional."],
-recipientPersonal:"Recipient personal space",recipientWelcome:"Your story<br><span>matters</span>",recipientWelcomeText:"Your journey towards support begins here — with respect, trust and dignity.",
-recipientDemo:"DEMO MODE — INFORMATION IS NOT SUBMITTED",createTitle:"Tell your story",createIntro:"Describe the support you need. In the future, you will be able to create a request for benefactors here.",
-categoryLabel:"Support category",chooseCategory:"Choose a category",health:"Health and treatment",family:"Family support",housing:"Housing and essentials",education:"Education",debt:"Financial hardship",other:"Other",
-titleLabel:"Title of your story",titlePlaceholder:"For example: A chance for a new beginning",descriptionLabel:"Tell us about your situation",descriptionPlaceholder:"Describe why you need support and what it will be used for...",descriptionHint:"Only share information you feel comfortable sharing. Do not enter passport details, address, phone number or bank details.",
-amountLabel:"What amount do you need?",amountPlaceholder:"For example: 50000",currencyLabel:"Currency",previewButton:"Preview your story →",
-previewNote:"This is an example of how your story may appear on the platform. This is only a preview: it has not been published or sent to anyone.",
-privacyNote:"In the full version, requests will undergo a secure review and supporting documents will be submitted safely. Do not enter real personal or banking information here.",
-futureTitle:"Your story stays with you",futureText:"In the future, your personal space will show the request status, support received and thank-you messages. Your story will remain even after support is provided."
+eyebrow:"A space for meaningful kindness",headline:"Kindness<br><span>connects</span><br>hearts",hero:"Sometimes one act of kindness can change someone's life. We are creating a space where support can reach the people who truly need it.",join:"Be part of something good",learn:"Discover more",choice:"Your choice",roleTitle:"Everyone can change someone's story",roleSub:"Whether you want to help or need support, there is a place for everyone here.",
+donorTitle:"I want to help",donorText:"Find a story that speaks to your heart and become part of something good.",donorLink:"Enter benefactor space →",recipientTitle:"I need help",recipientText:"Share your story. Your dignity and right to respect always matter.",recipientLink:"Ask for support →",
+step1:"Connect",step1p:"Choose your role and discover what the platform offers.",step2:"A story",step2p:"A person shares their situation, while a benefactor chooses a story.",step3:"Support",step3p:"Kindness becomes an action, and gratitude is preserved.",principle:"Our principle",promise:"Help without humiliation.<br><span class='gold'>Kindness without borders.</span>",promiseText:"Every person deserves respect. Our purpose is to bring people together while preserving the dignity of those asking for help and the sincerity of those offering it.",notice:"Demonstration version. Registration, requests and payments are not yet available. Do not submit real personal or banking information.",footer:"A space where kindness brings people together.",
+back:"← Home",backToCabinet:"← Back to space",personal:"Personal space",welcome:"Welcome,<br><span class='gold'>Benefactor</span>",welcomeText:"Every kind act begins with the wish to help.",demo:"DEMO STORIES — NOT REAL FUNDRAISERS",stat1:"Stories in the feed",stat2:"My support",stat3:"My thank-yous",feed:"Stories that need support",feedText:"Explore sample stories. In the full version, verified requests will appear here.",
+category1:"Health",category2:"Family support",category3:"Basic needs",story1:"A path to recovery",story1p:"A sample story about someone seeking support on their journey to better health.",story2:"A new opportunity",story2p:"An example of a family seeking temporary support during a difficult time.",story3:"A little warmth",story3p:"A sample story about essential everyday needs.",need:"Goal",collected:"Raised",details:"Learn more",history:"My history of kindness",historyText:"Your good deeds, support and thank-you messages will be saved here in the future. This is currently a demonstration space.",dashNotice:"This is an interface prototype. All stories and amounts are examples only. Payments and real requests are not active.",
+profileTeaser:"Your personal profile",profileTeaserText:"Your good deeds, thank-you messages and participation history will be gathered here.",profileLabel:"Personal profile",openProfile:"Open my profile →",profileSubtitle:"Kindness leaves a mark on hearts.",demoProfile:"SAMPLE PROFILE — NOT A REAL USER",donorProfileTitle:"Benefactor<br><span class='gold'>profile</span>",donorAlias:"Secret Benefactor",donorAliasText:"Your name can remain private. You decide how you appear on the platform.",editProfile:"Edit profile",goodDeeds:"My good deeds",helpedStories:"Stories supported",supportTotal:"Total support given",thanksReceived:"Thank-you messages",activity:"Activity history",noActivity:"Your good deeds and support history will appear here. This is currently a demo profile.",wallTitle:"Wall of gratitude ♡",wallText:"“Every act of support is more than help. It is hope arriving at the right moment.”",
+recipientPersonal:"Recipient personal space",recipientWelcome:"Your story<br><span>matters</span>",recipientWelcomeText:"Your journey towards support begins here — with respect, trust and dignity.",recipientDemo:"DEMO MODE — INFORMATION IS NOT SUBMITTED",createTitle:"Tell your story",createIntro:"Describe the support you need. In the future, you will be able to create a request for benefactors here.",categoryLabel:"Support category",chooseCategory:"Choose a category",health:"Health and treatment",family:"Family support",housing:"Housing and essentials",education:"Education",debt:"Financial hardship",other:"Other",titleLabel:"Title of your story",titlePlaceholder:"For example: A chance for a new beginning",descriptionLabel:"Tell us about your situation",descriptionPlaceholder:"Describe why you need support and what it will be used for...",descriptionHint:"Do not enter passport details, address, phone number or bank details.",amountLabel:"What amount do you need?",currencyLabel:"Currency",previewButton:"Preview your story →",previewNote:"This is only a preview. Your story has not been published or sent to anyone.",privacyNote:"Do not enter real personal or banking information. This form is currently only a demonstration.",
+recipientProfileTeaser:"Your personal profile",recipientProfileText:"Your story, request status and thank-you messages will appear here in the future.",recipientProfileTitle:"Recipient<br><span>profile</span>",recipientAlias:"My story",recipientAliasText:"You will be able to choose a name or nickname and control your profile visibility.",requestStatus:"My request status",status:"Status",notCreated:"No request yet",requestGoal:"Requested amount",receivedSupport:"Support received",myStory:"My story",myStoryText:"After publication, your story and its updates will appear here. It will remain in your profile even after support is provided.",gratitude:"Gratitude ♡",gratitudeText:"Your messages of thanks to the people who supported you can be kept here.",
+storyLabel:"Story",modalNote:"This is a demonstration example. Real requests and support features will be available after launch.",understand:"Got it",futureFeature:"This feature will be available when real accounts are connected.",storyDetails:["A sample story about support during a health recovery journey. All details and figures are fictional.","An example of a family seeking temporary support. All details and figures are fictional.","A sample request for essential everyday needs. All details and figures are fictional."]
 }
 };
 
@@ -422,8 +405,8 @@ let language="ru";
 function setLanguage(lang){
 language=lang;
 document.documentElement.lang=lang;
-document.querySelectorAll("[data-i]").forEach(el=>{
-const key=el.dataset.i;
+document.querySelectorAll("[data-t]").forEach(el=>{
+const key=el.dataset.t;
 if(translations[lang][key])el.innerHTML=translations[lang][key];
 });
 document.querySelectorAll("[data-placeholder]").forEach(el=>{
@@ -434,24 +417,15 @@ document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",
 }
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.lang)));
 
-function hideAll(){
+function openScreen(id){
 document.getElementById("home").style.display="none";
-document.getElementById("dashboard").style.display="none";
-document.getElementById("recipient").style.display="none";
-}
-function openDashboard(){
-hideAll();
-document.getElementById("dashboard").style.display="block";
-window.scrollTo(0,0);
-}
-function openRecipient(){
-hideAll();
-document.getElementById("recipient").style.display="block";
+document.querySelectorAll(".screen").forEach(s=>s.style.display="none");
+document.getElementById(id).style.display="block";
 window.scrollTo(0,0);
 }
 function goHome(){
 closeModal();
-hideAll();
+document.querySelectorAll(".screen").forEach(s=>s.style.display="none");
 document.getElementById("home").style.display="block";
 window.scrollTo(0,0);
 }
@@ -466,18 +440,16 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 
 document.getElementById("requestForm").addEventListener("submit",function(e){
 e.preventDefault();
-const t=translations[language];
-const categorySelect=document.getElementById("category");
-const category=categorySelect.options[categorySelect.selectedIndex].text;
+const category=document.getElementById("category");
 const title=document.getElementById("title").value.trim();
 const description=document.getElementById("description").value.trim();
 const amount=document.getElementById("amount").value;
 const currency=document.getElementById("currency").value;
-if(!title||!description||!amount||!categorySelect.value){
+if(!category.value||!title||!description||!amount){
 alert(language==="ru"?"Пожалуйста, заполните все поля.":"Please complete all fields.");
 return;
 }
-document.getElementById("previewCategory").textContent=category;
+document.getElementById("previewCategory").textContent=category.options[category.selectedIndex].text;
 document.getElementById("previewTitle").textContent=title;
 document.getElementById("previewDescription").textContent=description;
 document.getElementById("previewAmount").textContent=Number(amount).toLocaleString(language==="ru"?"ru-RU":"en-US")+" "+currency;
