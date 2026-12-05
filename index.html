@@ -1,3 +1,224 @@
- #172B49
- #F7F4EC
-  #C5A66D
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Benefactor</title>
+<style>
+:root {
+  --blue: #172B49;
+  --milk: #F7F4EC;
+  --gold: #C5A66D;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--milk);
+  color: var(--blue);
+  font-family: Georgia, serif;
+}
+
+header {
+  background: var(--blue);
+  color: var(--milk);
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 23px;
+  letter-spacing: 1px;
+}
+
+.language {
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  background: transparent;
+  padding: 9px 14px;
+  border-radius: 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px 55px;
+}
+
+.heart {
+  font-size: 55px;
+  color: var(--gold);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.15); }
+}
+
+h1 {
+  font-size: clamp(32px, 7vw, 55px);
+  margin: 20px 0;
+}
+
+.subtitle {
+  max-width: 580px;
+  margin: auto;
+  line-height: 1.7;
+  font-size: 18px;
+}
+
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.role {
+  background: white;
+  border: 1px solid #e4dccb;
+  border-radius: 18px;
+  padding: 30px 22px;
+  width: min(100%, 300px);
+  text-align: center;
+}
+
+.role h2 {
+  font-size: 23px;
+}
+
+.role p {
+  line-height: 1.6;
+  min-height: 55px;
+}
+
+button {
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.action {
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 22px;
+  width: 100%;
+}
+
+.action:hover {
+  background: #29466d;
+}
+
+footer {
+  text-align: center;
+  background: var(--blue);
+  color: var(--milk);
+  padding: 28px 15px;
+  margin-top: 55px;
+  line-height: 1.6;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+@media (max-width: 480px) {
+  .hero { padding-top: 50px; }
+  .logo { font-size: 19px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✦ SECRET BENEFACTOR</div>
+  <button class="language" onclick="toggleLanguage()">RU / EN</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="heart">♡</div>
+    <h1 id="heading">Доброта объединяет</h1>
+    <p class="subtitle" id="subtitle">
+      Иногда один добрый поступок способен изменить чью-то жизнь.
+      Здесь помощь находит тех, кому она действительно нужна.
+    </p>
+  </section>
+
+  <section class="roles">
+    <div class="role">
+      <h2 id="benefactorTitle">Я хочу помочь</h2>
+      <p id="benefactorText">
+        Станьте тайным благотворителем и подарите кому-то надежду.
+      </p>
+      <button class="action" onclick="chooseRole('benefactor')" id="benefactorButton">
+        Стать благотворителем
+      </button>
+    </div>
+
+    <div class="role">
+      <h2 id="recipientTitle">Мне нужна помощь</h2>
+      <p id="recipientText">
+        Расскажите свою историю. Возможно, именно здесь найдётся тот, кто поможет.
+      </p>
+      <button class="action" onclick="chooseRole('recipient')" id="recipientButton">
+        Обратиться за помощью
+      </button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>✦ SECRET BENEFACTOR</span>
+  <p id="footerText">Доброта не знает границ. Помощь объединяет.</p>
+</footer>
+
+<script>
+let english = false;
+
+function toggleLanguage() {
+  english = !english;
+
+  const translations = english ? {
+    heading: "Kindness brings us together",
+    subtitle: "One kind act can change someone's life. Here, help finds those who need it.",
+    benefactorTitle: "I want to help",
+    benefactorText: "Become a secret benefactor and give someone hope.",
+    benefactorButton: "Become a benefactor",
+    recipientTitle: "I need help",
+    recipientText: "Share your story. Someone here may be able to help.",
+    recipientButton: "Ask for help",
+    footerText: "Kindness knows no borders. Help brings us together."
+  } : {
+    heading: "Доброта объединяет",
+    subtitle: "Иногда один добрый поступок способен изменить чью-то жизнь. Здесь помощь находит тех, кому она действительно нужна.",
+    benefactorTitle: "Я хочу помочь",
+    benefactorText: "Станьте тайным благотворителем и подарите кому-то надежду.",
+    benefactorButton: "Стать благотворителем",
+    recipientTitle: "Мне нужна помощь",
+    recipientText: "Расскажите свою историю. Возможно, именно здесь найдётся тот, кто поможет.",
+    recipientButton: "Обратиться за помощью",
+    footerText: "Доброта не знает границ. Помощь объединяет."
+  };
+
+  Object.keys(translations).forEach(id => {
+    document.getElementById(id).textContent = translations[id];
+  });
+}
+
+function chooseRole(role) {
+  alert(role === "benefactor"
+    ? "Регистрация благотворителя скоро будет доступна."
+    : "Регистрация заявителя скоро будет доступна.");
+}
+</script>
+
+</body>
+</html>
