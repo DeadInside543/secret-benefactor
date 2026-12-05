@@ -2,223 +2,952 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Secret Benefactor</title>
-<style>
-:root {
-  --blue: #172B49;
-  --milk: #F7F4EC;
-  --gold: #C5A66D;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172B49">
+  <meta name="description" content="Secret Benefactor — пространство, где доброта объединяет людей.">
+  <title>Secret Benefactor — Доброта объединяет</title>
 
-* {
-  box-sizing: border-box;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-body {
-  margin: 0;
-  background: var(--milk);
-  color: var(--blue);
-  font-family: Georgia, serif;
-}
+  <style>
+    :root {
+      --blue: #172B49;
+      --blue-light: #233D60;
+      --milk: #F7F4EC;
+      --gold: #C5A66D;
+      --gold-light: #E5D2A9;
+      --ink: #26364B;
+      --muted: #78818C;
+      --white: #FFFFFF;
+    }
 
-header {
-  background: var(--blue);
-  color: var(--milk);
-  padding: 22px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-.logo {
-  font-size: 23px;
-  letter-spacing: 1px;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-.language {
-  color: var(--gold);
-  border: 1px solid var(--gold);
-  background: transparent;
-  padding: 9px 14px;
-  border-radius: 20px;
-}
+    body {
+      background: var(--milk);
+      color: var(--ink);
+      font-family: "Manrope", sans-serif;
+      overflow-x: hidden;
+    }
 
-.hero {
-  text-align: center;
-  padding: 75px 20px 55px;
-}
+    button, a {
+      font: inherit;
+    }
 
-.heart {
-  font-size: 55px;
-  color: var(--gold);
-  animation: pulse 2s infinite;
-}
+    button {
+      cursor: pointer;
+    }
 
-@keyframes pulse {
-  50% { transform: scale(1.15); }
-}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-h1 {
-  font-size: clamp(32px, 7vw, 55px);
-  margin: 20px 0;
-}
+    .top {
+      position: relative;
+      overflow: hidden;
+      color: var(--milk);
+      background:
+        radial-gradient(ellipse at 75% 15%, rgba(197,166,109,.18), transparent 34%),
+        radial-gradient(ellipse at 10% 85%, rgba(72,105,143,.2), transparent 38%),
+        var(--blue);
+    }
 
-.subtitle {
-  max-width: 580px;
-  margin: auto;
-  line-height: 1.7;
-  font-size: 18px;
-}
+    .top::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(197,166,109,.12);
+      border-radius: 50%;
+      top: 90px;
+      right: -210px;
+      pointer-events: none;
+    }
 
-.roles {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-  padding: 20px;
-}
+    .top::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border: 1px solid rgba(197,166,109,.09);
+      border-radius: 50%;
+      top: 150px;
+      right: -150px;
+      pointer-events: none;
+    }
 
-.role {
-  background: white;
-  border: 1px solid #e4dccb;
-  border-radius: 18px;
-  padding: 30px 22px;
-  width: min(100%, 300px);
-  text-align: center;
-}
+    .nav {
+      max-width: 1180px;
+      margin: auto;
+      padding: 26px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
 
-.role h2 {
-  font-size: 23px;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-.role p {
-  line-height: 1.6;
-  min-height: 55px;
-}
+    .brand-mark {
+      width: 43px;
+      height: 43px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--gold-light);
+      font-size: 23px;
+    }
 
-button {
-  cursor: pointer;
-  font-size: 16px;
-}
+    .brand-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 23px;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
 
-.action {
-  background: var(--blue);
-  color: white;
-  border: none;
-  border-radius: 30px;
-  padding: 14px 22px;
-  width: 100%;
-}
+    .brand-sub {
+      display: block;
+      font-size: 8px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-top: 6px;
+    }
 
-.action:hover {
-  background: #29466d;
-}
+    .language {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(197,166,109,.5);
+      border-radius: 30px;
+      padding: 5px;
+    }
 
-footer {
-  text-align: center;
-  background: var(--blue);
-  color: var(--milk);
-  padding: 28px 15px;
-  margin-top: 55px;
-  line-height: 1.6;
-}
+    .language button {
+      border: 0;
+      background: transparent;
+      color: rgba(255,255,255,.65);
+      padding: 7px 11px;
+      border-radius: 20px;
+      font-size: 11px;
+    }
 
-footer span {
-  color: var(--gold);
-}
+    .language button.active {
+      background: var(--gold);
+      color: var(--blue);
+      font-weight: 700;
+    }
 
-@media (max-width: 480px) {
-  .hero { padding-top: 50px; }
-  .logo { font-size: 19px; }
-}
-</style>
+    .hero {
+      max-width: 1180px;
+      min-height: 620px;
+      padding: 82px 34px 100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-light);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(54px, 7vw, 88px);
+      font-weight: 400;
+      line-height: .98;
+      letter-spacing: -1px;
+      max-width: 650px;
+    }
+
+    h1 span {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .hero-text {
+      max-width: 470px;
+      color: rgba(247,244,236,.72);
+      font-size: 14px;
+      line-height: 1.9;
+      margin-top: 27px;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 36px;
+    }
+
+    .btn {
+      min-height: 51px;
+      padding: 0 25px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+      font-size: 12px;
+      letter-spacing: .3px;
+      transition: .3s ease;
+      border: 1px solid var(--gold);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      color: var(--milk);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,.08);
+      transform: translateY(-2px);
+    }
+
+    .art {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 340px;
+      position: relative;
+    }
+
+    .art-circle {
+      width: min(330px, 78vw);
+      aspect-ratio: 1;
+      border: 1px solid rgba(197,166,109,.42);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      box-shadow: 0 0 90px rgba(197,166,109,.08), inset 0 0 70px rgba(197,166,109,.05);
+    }
+
+    .art-circle::before,
+    .art-circle::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(197,166,109,.2);
+      border-radius: 50%;
+    }
+
+    .art-circle::before {
+      inset: 14px;
+    }
+
+    .art-circle::after {
+      inset: -15px;
+      border-style: dashed;
+      opacity: .5;
+      animation: rotate 45s linear infinite;
+    }
+
+    .hands {
+      width: 76%;
+      overflow: visible;
+    }
+
+    .hand-line {
+      fill: none;
+      stroke: var(--gold-light);
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 500;
+      stroke-dashoffset: 500;
+      animation: draw 3s ease forwards;
+    }
+
+    .heart {
+      fill: rgba(197,166,109,.12);
+      stroke: var(--gold-light);
+      stroke-width: 1.8;
+      transform-origin: center;
+      animation: heartbeat 2.8s ease-in-out infinite 2.7s;
+    }
+
+    .art-caption {
+      position: absolute;
+      bottom: -34px;
+      color: var(--gold-light);
+      letter-spacing: 4px;
+      font-size: 9px;
+      text-align: center;
+    }
+
+    .section {
+      max-width: 1180px;
+      padding: 95px 34px;
+      margin: auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 48px;
+    }
+
+    .section-kicker {
+      color: #A48752;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 10px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(38px, 5vw, 55px);
+      line-height: 1.05;
+      font-weight: 500;
+      color: var(--blue);
+    }
+
+    .section-description {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      margin-top: 16px;
+    }
+
+    .roles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .role-card {
+      min-height: 285px;
+      padding: 39px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .role-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px rgba(23,43,73,.1);
+    }
+
+    .role-card.benefactor {
+      background: var(--blue);
+      color: var(--milk);
+    }
+
+    .role-card.recipient {
+      background: #EEE8DB;
+      color: var(--blue);
+      border: 1px solid rgba(197,166,109,.45);
+    }
+
+    .role-symbol {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 20px;
+      margin-bottom: 25px;
+    }
+
+    .role-card h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 34px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .role-card p {
+      font-size: 12px;
+      line-height: 1.8;
+      max-width: 370px;
+      opacity: .75;
+      margin-bottom: 25px;
+    }
+
+    .role-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: none;
+      border: 0;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .4px;
+    }
+
+    .recipient .role-link {
+      color: #8C7040;
+    }
+
+    .role-link span {
+      transition: transform .2s ease;
+    }
+
+    .role-link:hover span {
+      transform: translateX(5px);
+    }
+
+    .how {
+      background: #EFEAE0;
+    }
+
+    .how-inner {
+      max-width: 1180px;
+      padding: 90px 34px;
+      margin: auto;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 55px;
+    }
+
+    .step {
+      text-align: center;
+      padding: 15px 20px;
+    }
+
+    .step-number {
+      width: 55px;
+      height: 55px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #9B7D48;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 25px;
+      margin: 0 auto 22px;
+    }
+
+    .step h3 {
+      color: var(--blue);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 27px;
+      font-weight: 600;
+      margin-bottom: 11px;
+    }
+
+    .step p {
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .promise {
+      background: var(--blue);
+      color: var(--milk);
+      text-align: center;
+      padding: 90px 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promise::before {
+      content: "✦";
+      position: absolute;
+      font-size: 250px;
+      color: rgba(197,166,109,.05);
+      top: -90px;
+      left: 8%;
+    }
+
+    .promise-inner {
+      max-width: 760px;
+      margin: auto;
+      position: relative;
+    }
+
+    .promise h2 {
+      color: var(--milk);
+    }
+
+    .promise h2 span {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .promise p {
+      color: rgba(247,244,236,.7);
+      font-size: 13px;
+      line-height: 1.9;
+      margin: 22px auto 0;
+      max-width: 590px;
+    }
+
+    .promise-mark {
+      color: var(--gold);
+      font-size: 28px;
+      margin-bottom: 18px;
+    }
+
+    .notice {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 25px 34px;
+      text-align: center;
+      color: #69727D;
+      font-size: 11px;
+      line-height: 1.8;
+      background: #F0ECE3;
+      border: 1px solid rgba(197,166,109,.25);
+    }
+
+    footer {
+      background: #101F35;
+      color: rgba(247,244,236,.7);
+      padding: 35px 25px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      color: var(--gold-light);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 23px;
+      letter-spacing: 2px;
+    }
+
+    footer p {
+      font-size: 10px;
+      margin-top: 12px;
+      line-height: 1.8;
+    }
+
+    .footer-copy {
+      color: rgba(247,244,236,.4);
+      margin-top: 20px;
+    }
+
+    @keyframes draw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.13); }
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        padding: 19px 20px;
+      }
+
+      .brand-name {
+        font-size: 19px;
+      }
+
+      .brand-mark {
+        width: 37px;
+        height: 37px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 70px 23px 85px;
+        gap: 45px;
+      }
+
+      .eyebrow {
+        justify-content: center;
+        font-size: 9px;
+      }
+
+      h1 {
+        font-size: clamp(54px, 13vw, 76px);
+      }
+
+      .hero-text {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 13px;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .art {
+        min-height: 300px;
+      }
+
+      .art-circle {
+        width: 260px;
+      }
+
+      .section {
+        padding: 75px 20px;
+      }
+
+      .roles {
+        grid-template-columns: 1fr;
+      }
+
+      .role-card {
+        min-height: 260px;
+        padding: 30px;
+      }
+
+      .how-inner {
+        padding: 75px 20px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-top: 35px;
+      }
+
+      .promise {
+        padding: 75px 22px;
+      }
+
+      .notice {
+        margin: 0 15px;
+        padding: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<header>
-  <div class="logo">✦ SECRET BENEFACTOR</div>
-  <button class="language" onclick="toggleLanguage()">RU / EN</button>
-</header>
+  <header class="top">
+    <nav class="nav">
+      <a href="#" class="brand" aria-label="Secret Benefactor">
+        <span class="brand-mark">✦</span>
+        <span>
+          <span class="brand-name">SECRET BENEFACTOR</span>
+          <span class="brand-sub">KINDNESS CONNECTS US</span>
+        </span>
+      </a>
 
-<main>
-  <section class="hero">
-    <div class="heart">♡</div>
-    <h1 id="heading">Доброта объединяет</h1>
-    <p class="subtitle" id="subtitle">
-      Иногда один добрый поступок способен изменить чью-то жизнь.
-      Здесь помощь находит тех, кому она действительно нужна.
-    </p>
-  </section>
+      <div class="language">
+        <button class="active" data-lang="ru">RU</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </nav>
 
-  <section class="roles">
-    <div class="role">
-      <h2 id="benefactorTitle">Я хочу помочь</h2>
-      <p id="benefactorText">
-        Станьте тайным благотворителем и подарите кому-то надежду.
-      </p>
-      <button class="action" onclick="chooseRole('benefactor')" id="benefactorButton">
-        Стать благотворителем
-      </button>
+    <div class="hero">
+      <div class="hero-content">
+        <div class="eyebrow" data-i18n="eyebrow">Пространство добрых поступков</div>
+
+        <h1 data-i18n="headline">
+          Доброта<br>
+          <span>объединяет</span><br>
+          сердца
+        </h1>
+
+        <p class="hero-text" data-i18n="heroText">
+          Иногда один добрый поступок способен изменить чью-то жизнь.
+          Мы создаём пространство, где помощь находит тех, кому она
+          действительно нужна.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#roles" class="btn btn-gold" data-i18n="helpBtn">Стать частью доброго дела</a>
+          <a href="#how" class="btn btn-outline" data-i18n="learnBtn">Узнать больше</a>
+        </div>
+      </div>
+
+      <div class="art">
+        <div class="art-circle">
+          <svg class="hands" viewBox="0 0 300 260" role="img" aria-label="Символ единства и доброты">
+            <path class="hand-line" d="M25 150 C48 132 66 105 93 98 C111 93 127 111 139 126 L151 139"/>
+            <path class="hand-line" d="M275 150 C252 132 234 105 207 98 C189 93 173 111 161 126 L149 139"/>
+            <path class="hand-line" d="M30 154 C56 171 78 192 106 192 C124 192 138 177 150 163"/>
+            <path class="hand-line" d="M270 154 C244 171 222 192 194 192 C176 192 162 177 150 163"/>
+            <path class="hand-line" d="M94 99 C105 119 117 137 137 149 C145 154 151 151 155 145"/>
+            <path class="hand-line" d="M206 99 C195 119 183 137 163 149 C155 154 149 151 145 145"/>
+            <path class="heart" d="M150 177 C135 162 119 148 126 134 C133 119 150 125 150 139 C150 125 167 119 174 134 C181 148 165 162 150 177Z"/>
+          </svg>
+          <div class="art-caption" data-i18n="artCaption">ОТ СЕРДЦА К СЕРДЦУ</div>
+        </div>
+      </div>
     </div>
+  </header>
 
-    <div class="role">
-      <h2 id="recipientTitle">Мне нужна помощь</h2>
-      <p id="recipientText">
-        Расскажите свою историю. Возможно, именно здесь найдётся тот, кто поможет.
-      </p>
-      <button class="action" onclick="chooseRole('recipient')" id="recipientButton">
-        Обратиться за помощью
-      </button>
+  <main>
+    <section class="section" id="roles">
+      <div class="section-heading">
+        <div class="section-kicker" data-i18n="rolesKicker">Ваш выбор</div>
+        <h2 data-i18n="rolesTitle">Каждый может изменить чью-то историю</h2>
+        <p class="section-description" data-i18n="rolesDescription">
+          Неважно, хотите ли вы помочь или нуждаетесь в поддержке.
+          Здесь есть место каждому.
+        </p>
+      </div>
+
+      <div class="roles">
+        <article class="role-card benefactor">
+          <div class="role-symbol">✧</div>
+          <h3 data-i18n="benefactorTitle">Я хочу помочь</h3>
+          <p data-i18n="benefactorText">
+            Найдите историю, которая откликнется вашему сердцу,
+            и станьте человеком, изменившим чей-то день или даже жизнь.
+          </p>
+          <button class="role-link" data-role="benefactor">
+            <span data-i18n="benefactorLink">Стать благотворителем</span>
+            <span>→</span>
+          </button>
+        </article>
+
+        <article class="role-card recipient">
+          <div class="role-symbol">♡</div>
+          <h3 data-i18n="recipientTitle">Мне нужна помощь</h3>
+          <p data-i18n="recipientText">
+            Расскажите свою историю. Ваше достоинство и право
+            на уважение остаются неизменными.
+          </p>
+          <button class="role-link" data-role="recipient">
+            <span data-i18n="recipientLink">Обратиться за помощью</span>
+            <span>→</span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="how-inner">
+        <div class="section-heading">
+          <div class="section-kicker" data-i18n="howKicker">Просто и по-человечески</div>
+          <h2 data-i18n="howTitle">Как это работает</h2>
+          <p class="section-description" data-i18n="howDescription">
+            Мы стремимся сделать путь от просьбы о помощи до доброго поступка
+            понятным и бережным.
+          </p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step-number">01</div>
+            <h3 data-i18n="step1Title">Знакомство</h3>
+            <p data-i18n="step1Text">
+              Человек выбирает свою роль и знакомится с возможностями платформы.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">02</div>
+            <h3 data-i18n="step2Title">История</h3>
+            <p data-i18n="step2Text">
+              Заявитель рассказывает о своей ситуации, а благотворитель
+              выбирает историю, которой хочет помочь.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">03</div>
+            <h3 data-i18n="step3Title">Поддержка</h3>
+            <p data-i18n="step3Text">
+              Помощь становится реальным поступком, а благодарность
+              и история доброты сохраняются.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="promise">
+      <div class="promise-inner">
+        <div class="promise-mark">✧</div>
+        <div class="section-kicker" data-i18n="promiseKicker">Наш принцип</div>
+        <h2 data-i18n="promiseTitle">
+          Помощь без унижения.<br>
+          <span>Доброта без границ.</span>
+        </h2>
+        <p data-i18n="promiseText">
+          Мы верим, что каждый человек заслуживает уважения.
+          Наша цель — объединять людей, сохраняя достоинство тех,
+          кто просит о помощи, и искренность тех, кто её оказывает.
+        </p>
+      </div>
+    </section>
+
+    <div class="section" style="padding-top:55px;padding-bottom:55px;">
+      <div class="notice" data-i18n="notice">
+        Secret Benefactor находится на этапе разработки. Регистрация,
+        публикация заявок и приём платежей пока не подключены.
+        Пожалуйста, не отправляйте реальные персональные данные
+        и банковские реквизиты через эту демонстрационную страницу.
+      </div>
     </div>
-  </section>
-</main>
+  </main>
 
-<footer>
-  <span>✦ SECRET BENEFACTOR</span>
-  <p id="footerText">Доброта не знает границ. Помощь объединяет.</p>
-</footer>
+  <footer>
+    <div class="footer-brand">SECRET BENEFACTOR</div>
+    <p data-i18n="footerText">Пространство, где доброта объединяет людей.</p>
+    <p class="footer-copy">© 2026 Secret Benefactor. <span data-i18n="rights">Все права защищены.</span></p>
+  </footer>
 
-<script>
-let english = false;
+  <script>
+    const translations = {
+      ru: {
+        eyebrow: "Пространство добрых поступков",
+        headline: 'Доброта<br><span>объединяет</span><br>сердца',
+        heroText: "Иногда один добрый поступок способен изменить чью-то жизнь. Мы создаём пространство, где помощь находит тех, кому она действительно нужна.",
+        helpBtn: "Стать частью доброго дела",
+        learnBtn: "Узнать больше",
+        artCaption: "ОТ СЕРДЦА К СЕРДЦУ",
+        rolesKicker: "Ваш выбор",
+        rolesTitle: "Каждый может изменить чью-то историю",
+        rolesDescription: "Неважно, хотите ли вы помочь или нуждаетесь в поддержке. Здесь есть место каждому.",
+        benefactorTitle: "Я хочу помочь",
+        benefactorText: "Найдите историю, которая откликнется вашему сердцу, и станьте человеком, изменившим чей-то день или даже жизнь.",
+        benefactorLink: "Стать благотворителем",
+        recipientTitle: "Мне нужна помощь",
+        recipientText: "Расскажите свою историю. Ваше достоинство и право на уважение остаются неизменными.",
+        recipientLink: "Обратиться за помощью",
+        howKicker: "Просто и по-человечески",
+        howTitle: "Как это работает",
+        howDescription: "Мы стремимся сделать путь от просьбы о помощи до доброго поступка понятным и бережным.",
+        step1Title: "Знакомство",
+        step1Text: "Человек выбирает свою роль и знакомится с возможностями платформы.",
+        step2Title: "История",
+        step2Text: "Заявитель рассказывает о своей ситуации, а благотворитель выбирает историю, которой хочет помочь.",
+        step3Title: "Поддержка",
+        step3Text: "Помощь становится реальным поступком, а благодарность и история доброты сохраняются.",
+        promiseKicker: "Наш принцип",
+        promiseTitle: "Помощь без унижения.<br><span>Доброта без границ.</span>",
+        promiseText: "Мы верим, что каждый человек заслуживает уважения. Наша цель — объединять людей, сохраняя достоинство тех, кто просит о помощи, и искренность тех, кто её оказывает.",
+        notice: "Secret Benefactor находится на этапе разработки. Регистрация, публикация заявок и приём платежей пока не подключены. Пожалуйста, не отправляйте реальные персональные данные и банковские реквизиты через эту демонстрационную страницу.",
+        footerText: "Пространство, где доброта объединяет людей.",
+        rights: "Все права защищены.",
+        soon: "Эта возможность появится на следующем этапе запуска Secret Benefactor. Спасибо, что вы с нами!"
+      },
+      en: {
+        eyebrow: "A space for meaningful kindness",
+        headline: 'Kindness<br><span>connects</span><br>hearts',
+        heroText: "Sometimes one act of kindness can change someone's life. We are creating a space where support can reach the people who truly need it.",
+        helpBtn: "Be part of something good",
+        learnBtn: "Discover more",
+        artCaption: "FROM HEART TO HEART",
+        rolesKicker: "Your choice",
+        rolesTitle: "Everyone can change someone's story",
+        rolesDescription: "Whether you want to help or need support, there is a place for everyone here.",
+        benefactorTitle: "I want to help",
+        benefactorText: "Find a story that speaks to your heart and become someone who makes a difference in another person's day or life.",
+        benefactorLink: "Become a benefactor",
+        recipientTitle: "I need help",
+        recipientText: "Share your story. Your dignity and your right to be treated with respect will always matter.",
+        recipientLink: "Ask for support",
+        howKicker: "Simple and human",
+        howTitle: "How it works",
+        howDescription: "We aim to make the journey from asking for help to offering support clear and respectful.",
+        step1Title: "Connect",
+        step1Text: "Choose your role and discover what the platform has to offer.",
+        step2Title: "A story",
+        step2Text: "A person shares their situation, while a benefactor chooses a story they wish to support.",
+        step3Title: "Support",
+        step3Text: "Kindness becomes a real action, while gratitude and the story of support are preserved.",
+        promiseKicker: "Our principle",
+        promiseTitle: "Help without humiliation.<br><span>Kindness without borders.</span>",
+        promiseText: "We believe every person deserves respect. Our purpose is to bring people together while preserving the dignity of those asking for help and the sincerity of those offering it.",
+        notice: "Secret Benefactor is currently under development. Registration, requests and payment processing are not yet available. Please do not submit real personal information or bank details through this demonstration page.",
+        footerText: "A space where kindness brings people together.",
+        rights: "All rights reserved.",
+        soon: "This feature will become available in a future stage of Secret Benefactor. Thank you for being here!"
+      }
+    };
 
-function toggleLanguage() {
-  english = !english;
+    let currentLanguage = "ru";
 
-  const translations = english ? {
-    heading: "Kindness brings us together",
-    subtitle: "One kind act can change someone's life. Here, help finds those who need it.",
-    benefactorTitle: "I want to help",
-    benefactorText: "Become a secret benefactor and give someone hope.",
-    benefactorButton: "Become a benefactor",
-    recipientTitle: "I need help",
-    recipientText: "Share your story. Someone here may be able to help.",
-    recipientButton: "Ask for help",
-    footerText: "Kindness knows no borders. Help brings us together."
-  } : {
-    heading: "Доброта объединяет",
-    subtitle: "Иногда один добрый поступок способен изменить чью-то жизнь. Здесь помощь находит тех, кому она действительно нужна.",
-    benefactorTitle: "Я хочу помочь",
-    benefactorText: "Станьте тайным благотворителем и подарите кому-то надежду.",
-    benefactorButton: "Стать благотворителем",
-    recipientTitle: "Мне нужна помощь",
-    recipientText: "Расскажите свою историю. Возможно, именно здесь найдётся тот, кто поможет.",
-    recipientButton: "Обратиться за помощью",
-    footerText: "Доброта не знает границ. Помощь объединяет."
-  };
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
 
-  Object.keys(translations).forEach(id => {
-    document.getElementById(id).textContent = translations[id];
-  });
-}
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        if (translations[language][key]) {
+          element.innerHTML = translations[language][key];
+        }
+      });
 
-function chooseRole(role) {
-  alert(role === "benefactor"
-    ? "Регистрация благотворителя скоро будет доступна."
-    : "Регистрация заявителя скоро будет доступна.");
-}
-</script>
+      document.querySelectorAll(".language button").forEach(button => {
+        button.classList.toggle("active", button.dataset.lang === language);
+      });
+    }
+
+    document.querySelectorAll(".language button").forEach(button => {
+      button.addEventListener("click", () => {
+        setLanguage(button.dataset.lang);
+      });
+    });
+
+    document.querySelectorAll("[data-role]").forEach(button => {
+      button.addEventListener("click", () => {
+        alert(translations[currentLanguage].soon);
+      });
+    });
+  </script>
 
 </body>
 </html>
+
+
+
