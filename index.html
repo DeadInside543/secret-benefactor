@@ -456,6 +456,89 @@ document.getElementById("previewAmount").textContent=Number(amount).toLocaleStri
 document.getElementById("preview").style.display="block";
 document.getElementById("preview").scrollIntoView({behavior:"smooth",block:"start"});
 });
-</script>
+// Демонстрационные статусы обращения
+const recipientProfile = document.querySelector("#recipientProfile");
+
+if (recipientProfile && !document.querySelector("#demoStatusCard")) {
+  const card = document.createElement("div");
+  card.id = "demoStatusCard";
+  card.style.cssText = `
+    margin-top: 24px;
+    padding: 22px;
+    border-radius: 18px;
+    background: #172B49;
+    color: #F7F4EC;
+    border: 1px solid #C5A66D;
+  `;
+
+  card.innerHTML = `
+    <div style="color:#C5A66D;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">
+      SECRET BENEFACTOR
+    </div>
+    <h3 style="font-family:Georgia,serif;font-size:25px;font-weight:normal;margin:0 0 10px;">
+      Этапы обращения
+    </h3>
+    <p style="font-size:13px;opacity:.8;line-height:1.6;">
+      Демонстрация того, как будет отображаться путь обращения на платформе.
+    </p>
+
+    <label for="demoStatus" style="display:block;margin:20px 0 8px;font-size:13px;">
+      Выберите демонстрационный статус:
+    </label>
+
+    <select id="demoStatus" style="
+      width:100%;padding:13px;border-radius:10px;
+      border:1px solid #C5A66D;background:#F7F4EC;
+      color:#172B49;font-size:14px;
+    ">
+      <option value="0">На проверке</option>
+      <option value="1">Одобрено</option>
+      <option value="2">Опубликовано</option>
+      <option value="3">Частично профинансировано</option>
+      <option value="4">Помощь оказана</option>
+    </select>
+
+    <div id="demoStatusText" style="margin-top:20px;font-size:16px;color:#C5A66D;"></div>
+    <div style="height:6px;background:#ffffff25;border-radius:10px;margin-top:12px;overflow:hidden;">
+      <div id="demoStatusBar" style="height:100%;width:20%;background:#C5A66D;border-radius:10px;transition:width .4s;"></div>
+    </div>
+    <div id="demoStatusSteps" style="margin-top:18px;font-size:13px;line-height:2.2;"></div>
+    <p style="font-size:11px;opacity:.6;margin:18px 0 0;line-height:1.5;">
+      Это демонстрационный режим. Статусы не сохраняются и не отражают реальные обращения.
+    </p>
+  `;
+
+  recipientProfile.appendChild(card);
+
+  const statusNames = [
+    "На проверке",
+    "Одобрено",
+    "Опубликовано",
+    "Частично профинансировано",
+    "Помощь оказана"
+  ];
+
+  const select = card.querySelector("#demoStatus");
+
+  function updateDemoStatus() {
+    const index = Number(select.value);
+
+    card.querySelector("#demoStatusText").textContent =
+      "Текущий этап: " + statusNames[index];
+
+    card.querySelector("#demoStatusBar").style.width =
+      ((index + 1) * 20) + "%";
+
+    card.querySelector("#demoStatusSteps").innerHTML =
+      statusNames.map((name, i) =>
+        `<div style="color:${i <= index ? "#C5A66D" : "#ffffff70"};">
+          ${i <= index ? "✓" : "○"} ${name}
+        </div>`
+      ).join("");
+  }
+
+  select.addEventListener("change", updateDemoStatus);
+  updateDemoStatus();
+}</script>
 </body>
 </html>
