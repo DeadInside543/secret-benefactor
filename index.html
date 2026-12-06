@@ -539,6 +539,147 @@ if (recipientProfile && !document.querySelector("#demoStatusCard")) {
 
   select.addEventListener("change", updateDemoStatus);
   updateDemoStatus();
-}</script>
+// Центр уведомлений Secret Benefactor
+if (!document.querySelector("#sbNotifications")) {
+  const notificationStyle = document.createElement("style");
+
+  notificationStyle.textContent = `
+    #sbNotifications {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 9999;
+      font-family: Arial, sans-serif;
+    }
+
+    #sbBell {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1px solid #C5A66D;
+      background: #172B49;
+      color: #C5A66D;
+      font-size: 25px;
+      cursor: pointer;
+      box-shadow: 0 5px 25px #0004;
+    }
+
+    #sbPanel {
+      display: none;
+      position: absolute;
+      right: 0;
+      bottom: 72px;
+      width: min(330px, calc(100vw - 36px));
+      max-height: 65vh;
+      overflow-y: auto;
+      background: #F7F4EC;
+      color: #172B49;
+      border: 1px solid #C5A66D;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 35px #0004;
+    }
+
+    #sbPanel h3 {
+      font-family: Georgia, serif;
+      font-size: 25px;
+      font-weight: normal;
+      margin: 0 0 8px;
+    }
+
+    .sbNotice {
+      padding: 13px 0;
+      border-bottom: 1px solid #172B4920;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .sbNotice strong {
+      display: block;
+      color: #9B7A43;
+      margin-bottom: 3px;
+    }
+
+    #sbReadAll {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-radius: 9px;
+      background: #172B49;
+      color: #F7F4EC;
+      cursor: pointer;
+    }
+
+    #sbUnread {
+      display: inline-block;
+      background: #B88B48;
+      color: white;
+      font-size: 11px;
+      border-radius: 20px;
+      padding: 3px 7px;
+      margin-left: 5px;
+    }
+  `;
+
+  document.head.appendChild(notificationStyle);
+
+  const notificationBox = document.createElement("div");
+  notificationBox.id = "sbNotifications";
+
+  notificationBox.innerHTML = `
+    <div id="sbPanel">
+      <h3>Уведомления <span id="sbUnread">4</span></h3>
+      <p style="font-size:12px;opacity:.65;margin-bottom:12px;">
+        Важные события Secret Benefactor
+      </p>
+
+      <div class="sbNotice">
+        <strong>Для заявителя</strong>
+        Ваше обращение успешно прошло первичную проверку.
+      </div>
+
+      <div class="sbNotice">
+        <strong>Для заявителя</strong>
+        Ваше обращение опубликовано на платформе.
+      </div>
+
+      <div class="sbNotice">
+        <strong>Для благотворителя</strong>
+        Появилось новое обращение, которому нужна поддержка.
+      </div>
+
+      <div class="sbNotice">
+        <strong>Для благотворителя</strong>
+        Ваша помощь стала частью чьей-то истории.
+      </div>
+
+      <p style="font-size:11px;opacity:.55;margin-top:14px;">
+        Демонстрационные уведомления. Реальная отправка пока не подключена.
+      </p>
+
+      <button id="sbReadAll">Отметить все прочитанными</button>
+    </div>
+
+    <button id="sbBell" aria-label="Открыть уведомления">♧</button>
+  `;
+
+  document.body.appendChild(notificationBox);
+
+  const panel = document.querySelector("#sbPanel");
+  const bell = document.querySelector("#sbBell");
+
+  bell.addEventListener("click", () => {
+    panel.style.display =
+      panel.style.display === "block" ? "none" : "block";
+  });
+
+  document.querySelector("#sbReadAll").addEventListener("click", () => {
+    document.querySelector("#sbUnread").style.display = "none";
+    document.querySelectorAll(".sbNotice").forEach(item => {
+      item.style.opacity = ".55";
+    });
+  });
+}}</script>
 </body>
 </html>
