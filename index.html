@@ -541,6 +541,8 @@ if (recipientProfile && !document.querySelector("#demoStatusCard")) {
   updateDemoStatus();
   }
 // Центр уведомлений Secret Benefactor
+
+// Персональный центр уведомлений Secret Benefactor
 if (!document.querySelector("#sbNotifications")) {
   const notificationStyle = document.createElement("style");
 
@@ -630,30 +632,14 @@ if (!document.querySelector("#sbNotifications")) {
 
   notificationBox.innerHTML = `
     <div id="sbPanel">
-      <h3>Уведомления <span id="sbUnread">4</span></h3>
-      <p style="font-size:12px;opacity:.65;margin-bottom:12px;">
-        Важные события Secret Benefactor
+      <h3>Уведомления <span id="sbUnread">2</span></h3>
+
+      <p id="sbNotificationSubtitle"
+        style="font-size:12px;opacity:.65;margin-bottom:12px;">
+        Ваши важные события
       </p>
 
-      <div class="sbNotice">
-        <strong>Для заявителя</strong>
-        Ваше обращение успешно прошло первичную проверку.
-      </div>
-
-      <div class="sbNotice">
-        <strong>Для заявителя</strong>
-        Ваше обращение опубликовано на платформе.
-      </div>
-
-      <div class="sbNotice">
-        <strong>Для благотворителя</strong>
-        Появилось новое обращение, которому нужна поддержка.
-      </div>
-
-      <div class="sbNotice">
-        <strong>Для благотворителя</strong>
-        Ваша помощь стала частью чьей-то истории.
-      </div>
+      <div id="sbNoticeList"></div>
 
       <p style="font-size:11px;opacity:.55;margin-top:14px;">
         Демонстрационные уведомления. Реальная отправка пока не подключена.
@@ -669,6 +655,88 @@ if (!document.querySelector("#sbNotifications")) {
 
   const panel = document.querySelector("#sbPanel");
   const bell = document.querySelector("#sbBell");
+  const noticeList = document.querySelector("#sbNoticeList");
+  const unread = document.querySelector("#sbUnread");
+  const subtitle = document.querySelector("#sbNotificationSubtitle");
+
+  const roleNotifications = {
+    recipient: [
+      {
+        title: "Проверка обращения",
+        message: "Ваше обращение ожидает проверки."
+      },
+      {
+        title: "Статус обращения",
+        message: "Следите за этапами рассмотрения в личном профиле."
+      }
+    ],
+
+    benefactor: [
+      {
+        title: "Новые истории",
+        message: "В ленте представлены истории, которым нужна поддержка."
+      },
+      {
+        title: "Благодарность",
+        message: "Ваша помощь может стать частью чьей-то истории."
+      }
+    ]
+  };
+
+  let currentRole = "benefactor";
+  let read = false;
+
+  function detectRole() {
+    const recipientScreen = document.querySelector("#recipient");
+    const recipientProfileScreen = document.querySelector("#recipientProfile");
+    const donorScreen = document.querySelector("#dashboard");
+    const donorProfileScreen = document.querySelector("#donorProfile");
+
+    if (
+      recipientScreen.style.display === "block" ||
+      recipientProfileScreen.style.display === "block"
+    ) {
+      return "recipient";
+    }
+
+    if (
+      donorScreen.style.display === "block" ||
+      donorProfileScreen.style.display === "block"
+    ) {
+      return "benefactor";
+    }
+
+    return null;
+  }
+
+  function renderNotifications() {
+    const role = detectRole();
+
+    if (!role) {
+      notificationBox.style.display = "none";
+      panel.style.display = "none";
+      return;
+    }
+
+    notificationBox.style.display = "block";
+    currentRole = role;
+
+    const messages = roleNotifications[role];
+
+    subtitle.textContent = role === "recipient"
+      ? "События вашего обращения"
+      : "Ваши возможности помогать";
+
+    noticeList.innerHTML = messages.map(item => `
+      <div class="sbNotice" style="opacity:${read ? ".55" : "1"}">
+        <strong>${item.title}</strong>
+        ${item.message}
+      </div>
+    `).join("");
+
+    unread.style.display = read ? "none" : "inline-block";
+    unread.textContent = messages.length;
+  }
 
   bell.addEventListener("click", () => {
     panel.style.display =
@@ -676,11 +744,27 @@ if (!document.querySelector("#sbNotifications")) {
   });
 
   document.querySelector("#sbReadAll").addEventListener("click", () => {
-    document.querySelector("#sbUnread").style.display = "none";
-    document.querySelectorAll(".sbNotice").forEach(item => {
-      item.style.opacity = ".55";
-    });
+    read = true;
+    renderNotifications();
   });
+
+  const originalOpenScreen = window.openScreen;
+
+  window.openScreen = function(id) {
+    originalOpenScreen(id);
+    read = false;
+    renderNotifications();
+  };
+
+  const originalGoHome = window.goHome;
+
+  window.goHome = function() {
+    originalGoHome();
+    renderNotifications();
+  };
+
+  renderNotifications();
+
 }</script>
 </body>
 </html>
