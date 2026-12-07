@@ -643,85 +643,107 @@ if (recipientProfile && !document.querySelector("#demoStatusCard")) {
   const unread = document.querySelector("#sbUnread");
   const subtitle = document.querySelector("#sbSubtitle");
 
-  const messages = {
-    donor: [
-      ["Новые истории", "В ленте появились истории, которым нужна поддержка."],
-      ["Благодарность", "Ваша помощь может стать частью чьей-то истории."]
-    ],
-    recipient: [
-      ["Проверка обращения", "Ваше обращение ожидает проверки."],
-      ["Статус обращения", "Следите за этапами рассмотрения в личном профиле."]
-    ]
+  
+const messages = {
+  donor: [
+    {
+      ru: ["Новые истории", "В ленте появились истории, которым нужна поддержка."],
+      en: ["New stories", "New stories that may need your support are now available."]
+    },
+    {
+      ru: ["Благодарность", "Ваша помощь может стать частью чьей-то истории."],
+      en: ["Thank you", "Your support can become part of someone's story."]
+    }
+  ],
+  recipient: [
+    {
+      ru: ["Проверка обращения", "Ваше обращение ожидает проверки."],
+      en: ["Request review", "Your request is waiting to be reviewed."]
+    },
+    {
+      ru: ["Статус обращения", "Следите за этапами рассмотрения в личном профиле."],
+      en: ["Request status", "Follow the progress of your request in your profile."]
+    }
+  ]
+};
+
+const readState = { donor: false, recipient: false };
+let activeRole = null;
+
+function render(id) {
+  const recipient = id === "recipient" || id === "recipientProfile";
+  const donor = id === "dashboard" || id === "donorProfile";
+
+  if (!recipient && !donor) {
+    box.style.display = "none";
+    panel.style.display = "none";
+    activeRole = null;
+    return;
+  }
+
+  box.style.display = "block";
+  const role = recipient ? "recipient" : "donor";
+
+  if (activeRole !== role) {
+    panel.style.display = "none";
+    activeRole = role;
+  }
+
+  const lang = typeof language !== "undefined" && language === "en" ? "en" : "ru";
+
+  subtitle.textContent = recipient
+    ? (lang === "ru" ? "События вашего обращения" : "Updates about your request")
+    : (lang === "ru" ? "Ваши возможности помогать" : "Your opportunities to help");
+
+  panel.querySelector("h3").childNodes[0].textContent =
+    lang === "ru" ? "Уведомления " : "Notifications ";
+
+  document.querySelector("#sbReadAll").textContent =
+    lang === "ru" ? "Отметить все прочитанными" : "Mark all as read";
+
+  list.innerHTML = messages[role].map(item => `
+    <div class="sbNotice" style="opacity:${readState[role] ? ".55" : "1"}">
+      <strong>${item[lang][0]}</strong>
+      ${item[lang][1]}
+    </div>
+  `).join("");
+
+  unread.style.display = readState[role] ? "none" : "inline-block";
+  unread.textContent = messages[role].length;
+}
+
+bell.addEventListener("click", () => {
+  panel.style.display = panel.style.display === "block"
+    ? "none" : "block";
+});
+
+document.querySelector("#sbReadAll").addEventListener("click", () => {
+  if (activeRole) {
+    readState[activeRole] = true;
+    render(activeRole === "recipient" ? "recipient" : "dashboard");
+  }
+});
+
+const previousOpenScreen = window.openScreen;
+
+if (typeof previousOpenScreen === "function") {
+  window.openScreen = function (id) {
+    previousOpenScreen(id);
+    render(id);
   };
+}
 
-  const readState = { donor: false, recipient: false };
-  let activeRole = null;
+const previousGoHome = window.goHome;
 
-  function render(id) {
-    const recipient = id === "recipient" || id === "recipientProfile";
-    const donor = id === "dashboard" || id === "donorProfile";
+if (typeof previousGoHome === "function") {
+  window.goHome = function () {
+    previousGoHome();
+    render("home");
+  };
+}
 
-    if (!recipient && !donor) {
-      box.style.display = "none";
-      panel.style.display = "none";
-      activeRole = null;
-      return;
-    }
-
-    box.style.display = "block";
-    const role = recipient ? "recipient" : "donor";
-
-    if (activeRole !== role) {
-      panel.style.display = "none";
-      activeRole = role;
-    }
-
-    subtitle.textContent = recipient
-      ? "События вашего обращения"
-      : "Ваши возможности помогать";
-
-    list.innerHTML = messages[role].map(item => `
-      <div class="sbNotice" style="opacity:${readState[role] ? ".55" : "1"}">
-        <strong>${item[0]}</strong>
-        ${item[1]}
-      </div>
-    `).join("");
-
-    unread.style.display = readState[role] ? "none" : "inline-block";
-    unread.textContent = messages[role].length;
-  }
-
-  bell.addEventListener("click", () => {
-    panel.style.display = panel.style.display === "block"
-      ? "none" : "block";
-  });
-
-  document.querySelector("#sbReadAll").addEventListener("click", () => {
-    if (activeRole) {
-      readState[activeRole] = true;
-      render(activeRole === "recipient" ? "recipient" : "dashboard");
-    }
-  });
-
-  const previousOpenScreen = window.openScreen;
-  if (typeof previousOpenScreen === "function") {
-    window.openScreen = function (id) {
-      previousOpenScreen(id);
-      render(id);
-    };
-  }
-
-  const previousGoHome = window.goHome;
-  if (typeof previousGoHome === "function") {
-    window.goHome = function () {
-      previousGoHome();
-      render("home");
-    };
-  }
-
-  render("home");
+render("home");
 })();
-
 
 </script>
 </body>
