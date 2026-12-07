@@ -540,21 +540,20 @@ if (recipientProfile && !document.querySelector("#demoStatusCard")) {
   select.addEventListener("change", updateDemoStatus);
   updateDemoStatus();
   }
-// Центр уведомлений Secret Benefactor
 
-// Персональный центр уведомлений Secret Benefactor
-if (!document.querySelector("#sbNotifications")) {
-  const notificationStyle = document.createElement("style");
+(function () {
+  const oldBox = document.querySelector("#sbNotifications");
+  if (oldBox) oldBox.remove();
 
-  notificationStyle.textContent = `
+  const style = document.createElement("style");
+  style.textContent = `
     #sbNotifications {
       position: fixed;
       right: 18px;
       bottom: 20px;
-      z-index: 9999;
+      z-index: 99999;
       font-family: Arial, sans-serif;
     }
-
     #sbBell {
       width: 58px;
       height: 58px;
@@ -566,7 +565,6 @@ if (!document.querySelector("#sbNotifications")) {
       cursor: pointer;
       box-shadow: 0 5px 25px #0004;
     }
-
     #sbPanel {
       display: none;
       position: absolute;
@@ -582,27 +580,23 @@ if (!document.querySelector("#sbNotifications")) {
       padding: 20px;
       box-shadow: 0 10px 35px #0004;
     }
-
     #sbPanel h3 {
       font-family: Georgia, serif;
       font-size: 25px;
       font-weight: normal;
       margin: 0 0 8px;
     }
-
     .sbNotice {
       padding: 13px 0;
       border-bottom: 1px solid #172B4920;
       font-size: 13px;
       line-height: 1.6;
     }
-
     .sbNotice strong {
       display: block;
       color: #9B7A43;
       margin-bottom: 3px;
     }
-
     #sbReadAll {
       margin-top: 15px;
       width: 100%;
@@ -613,7 +607,6 @@ if (!document.querySelector("#sbNotifications")) {
       color: #F7F4EC;
       cursor: pointer;
     }
-
     #sbUnread {
       display: inline-block;
       background: #B88B48;
@@ -624,147 +617,112 @@ if (!document.querySelector("#sbNotifications")) {
       margin-left: 5px;
     }
   `;
+  document.head.appendChild(style);
 
-  document.head.appendChild(notificationStyle);
-
-  const notificationBox = document.createElement("div");
-  notificationBox.id = "sbNotifications";
-
-  notificationBox.innerHTML = `
+  const box = document.createElement("div");
+  box.id = "sbNotifications";
+  box.innerHTML = `
     <div id="sbPanel">
       <h3>Уведомления <span id="sbUnread">2</span></h3>
-
-      <p id="sbNotificationSubtitle"
-        style="font-size:12px;opacity:.65;margin-bottom:12px;">
+      <p id="sbSubtitle" style="font-size:12px;opacity:.65">
         Ваши важные события
       </p>
-
       <div id="sbNoticeList"></div>
-
-      <p style="font-size:11px;opacity:.55;margin-top:14px;">
-        Демонстрационные уведомления. Реальная отправка пока не подключена.
+      <p style="font-size:11px;opacity:.55;margin-top:14px">
+        Демонстрационные уведомления
       </p>
-
       <button id="sbReadAll">Отметить все прочитанными</button>
     </div>
-
-    <button id="sbBell" aria-label="Открыть уведомления">♧</button>
+    <button id="sbBell" aria-label="Уведомления">♧</button>
   `;
-
-  document.body.appendChild(notificationBox);
+  document.body.appendChild(box);
 
   const panel = document.querySelector("#sbPanel");
   const bell = document.querySelector("#sbBell");
-  const noticeList = document.querySelector("#sbNoticeList");
+  const list = document.querySelector("#sbNoticeList");
   const unread = document.querySelector("#sbUnread");
-  const subtitle = document.querySelector("#sbNotificationSubtitle");
+  const subtitle = document.querySelector("#sbSubtitle");
 
-  const roleNotifications = {
-    recipient: [
-      {
-        title: "Проверка обращения",
-        message: "Ваше обращение ожидает проверки."
-      },
-      {
-        title: "Статус обращения",
-        message: "Следите за этапами рассмотрения в личном профиле."
-      }
+  const messages = {
+    donor: [
+      ["Новые истории", "В ленте появились истории, которым нужна поддержка."],
+      ["Благодарность", "Ваша помощь может стать частью чьей-то истории."]
     ],
-
-    benefactor: [
-      {
-        title: "Новые истории",
-        message: "В ленте представлены истории, которым нужна поддержка."
-      },
-      {
-        title: "Благодарность",
-        message: "Ваша помощь может стать частью чьей-то истории."
-      }
+    recipient: [
+      ["Проверка обращения", "Ваше обращение ожидает проверки."],
+      ["Статус обращения", "Следите за этапами рассмотрения в личном профиле."]
     ]
   };
 
-  let currentRole = "benefactor";
-  let read = false;
+  const readState = { donor: false, recipient: false };
+  let activeRole = null;
 
-  function detectRole() {
-    const recipientScreen = document.querySelector("#recipient");
-    const recipientProfileScreen = document.querySelector("#recipientProfile");
-    const donorScreen = document.querySelector("#dashboard");
-    const donorProfileScreen = document.querySelector("#donorProfile");
+  function render(id) {
+    const recipient = id === "recipient" || id === "recipientProfile";
+    const donor = id === "dashboard" || id === "donorProfile";
 
-    if (
-      recipientScreen.style.display === "block" ||
-      recipientProfileScreen.style.display === "block"
-    ) {
-      return "recipient";
-    }
-
-    if (
-      donorScreen.style.display === "block" ||
-      donorProfileScreen.style.display === "block"
-    ) {
-      return "benefactor";
-    }
-
-    return null;
-  }
-
-  function renderNotifications() {
-    const role = detectRole();
-
-    if (!role) {
-      notificationBox.style.display = "none";
+    if (!recipient && !donor) {
+      box.style.display = "none";
       panel.style.display = "none";
+      activeRole = null;
       return;
     }
 
-    notificationBox.style.display = "block";
-    currentRole = role;
+    box.style.display = "block";
+    const role = recipient ? "recipient" : "donor";
 
-    const messages = roleNotifications[role];
+    if (activeRole !== role) {
+      panel.style.display = "none";
+      activeRole = role;
+    }
 
-    subtitle.textContent = role === "recipient"
+    subtitle.textContent = recipient
       ? "События вашего обращения"
       : "Ваши возможности помогать";
 
-    noticeList.innerHTML = messages.map(item => `
-      <div class="sbNotice" style="opacity:${read ? ".55" : "1"}">
-        <strong>${item.title}</strong>
-        ${item.message}
+    list.innerHTML = messages[role].map(item => `
+      <div class="sbNotice" style="opacity:${readState[role] ? ".55" : "1"}">
+        <strong>${item[0]}</strong>
+        ${item[1]}
       </div>
     `).join("");
 
-    unread.style.display = read ? "none" : "inline-block";
-    unread.textContent = messages.length;
+    unread.style.display = readState[role] ? "none" : "inline-block";
+    unread.textContent = messages[role].length;
   }
 
   bell.addEventListener("click", () => {
-    panel.style.display =
-      panel.style.display === "block" ? "none" : "block";
+    panel.style.display = panel.style.display === "block"
+      ? "none" : "block";
   });
 
   document.querySelector("#sbReadAll").addEventListener("click", () => {
-    read = true;
-    renderNotifications();
+    if (activeRole) {
+      readState[activeRole] = true;
+      render(activeRole === "recipient" ? "recipient" : "dashboard");
+    }
   });
 
-  const originalOpenScreen = window.openScreen;
+  const previousOpenScreen = window.openScreen;
+  if (typeof previousOpenScreen === "function") {
+    window.openScreen = function (id) {
+      previousOpenScreen(id);
+      render(id);
+    };
+  }
 
-  window.openScreen = function(id) {
-    originalOpenScreen(id);
-    read = false;
-    renderNotifications();
-  };
+  const previousGoHome = window.goHome;
+  if (typeof previousGoHome === "function") {
+    window.goHome = function () {
+      previousGoHome();
+      render("home");
+    };
+  }
 
-  const originalGoHome = window.goHome;
+  render("home");
+})();
 
-  window.goHome = function() {
-    originalGoHome();
-    renderNotifications();
-  };
 
-  renderNotifications();
-
-}</script>
+</script>
 </body>
 </html>
